@@ -6,4 +6,4 @@ Welcome to the Haiku Node Prototype Wiki. Here, you'll find some details on how 
 
 ## Contents
 
-1. [[Getting Started]]
+1. [[Installing Prerequisites]]
