@@ -3,13 +3,13 @@
 # Contents
 
 1. [The Babel and Haiku CLI Tools](#The-Babel-and-Haiku-CLI-Tools)
-2. [Babel](#babel)
+2. [ Command Overview](#babel-command-overview)
     1. [Viewing data sources](#viewing-data-sources)
     2. [Viewing permissions](#viewing-permissions)
     3. [Viewing UND Balance](#viewing-und-Balance)
     4. [Changing Uapp access permissions](#changing-uapp-access-permissions)
     5. [Transferring UNDs](#transferring-unds)
-3. [Haiku](#haiku)
+3. [ Command Overview](#haiku-command-overview)
     1. [Requesting data](#requesting-data)
     2. [Decrypting and Viewing Data](#decrypting-and-viewing-data)
 4. [Full Demo Example](#full-demo-example)
@@ -18,7 +18,7 @@
 
 The `babel` and `haiku` CLI tools can be used to simulate the behaviour of an end user, and a UApp's Haiku Server respectively.
 
-# Babel
+# Babel Command Overview
 
 As an end user, `babel` can be used to view information what data an App is making available, where it's sourcing and requesting data (e.g. internally from its own database, or from another App), grant or deny access to data (for example, user1 wishes to deny App3 access to any data about them held in App1), view their UND balance, and transfer UNDs to another user
 
@@ -32,7 +32,7 @@ As an end user, `babel` can be used to view information what data an App is maki
 
 ## Transferring UNDs
 
-# Haiku
+# Haiku Command Overview
 
 The `haiku` CLI tool can be used to simulate the actions a Haiku Server will undertake in order to request data from another App's Haiku Node, decrypt and view the data, and automatically transfer UND rewards to users/Apps when data has been received.
 
