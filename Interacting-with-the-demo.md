@@ -56,7 +56,7 @@ There are currently three users in the demo environment, imaginatively called `u
 
     babel permissions [user_account]
 
-Where `[user_account] is the EOS account name for the user (for example, `user1`). This will return a list of permissions the user has applied to all apps in the demo environment, for example:
+Where `[user_account]` is the EOS account name for the user (for example, `user1`). This will return a list of permissions the user has applied to all apps in the demo environment, for example:
 
     babel permissions user1
 
