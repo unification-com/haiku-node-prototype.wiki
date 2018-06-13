@@ -4,14 +4,14 @@
 
 1. [The Babel and Haiku CLI Tools](#The-Babel-and-Haiku-CLI-Tools)
 2. [Babel](#babel)
-    1. [Viewing data sources](#Viewing-data-sources)
-    2. [Viewing permissions](#Viewing-permissions)
-    3. [Viewing UND Balance](#Viewing-UND-Balance)
-    4. [Changing Uapp access permissions](#Changing-Uapp-access-permissions)
-    5. [Transferring UNDs](#Transferring-UNDs)
+    1. [Viewing data sources](#viewing-data-sources)
+    2. [Viewing permissions](#viewing-permissions)
+    3. [Viewing UND Balance](#viewing-und-Balance)
+    4. [Changing Uapp access permissions](#changing-uapp-access-permissions)
+    5. [Transferring UNDs](#transferring-unds)
 3. [Haiku](#haiku)
-    1. [Requesting data](#Requesting-data)
-    2. [Decrypting and Viewing Data](#Decrypting-and-Viewing-Data)
+    1. [Requesting data](#requesting-data)
+    2. [Decrypting and Viewing Data](#decrypting-and-viewing-data)
 
 # The Babel and Haiku CLI Tools
 
