@@ -1,3 +1,5 @@
+## Contents
+
 1. [Installing Docker](#installing-docker)
 2. [Clone the repo](#clone-the-repo)
 
