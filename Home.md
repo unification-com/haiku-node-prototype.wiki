@@ -12,7 +12,12 @@ Welcome to the Haiku Node Prototype Wiki. Here, you'll find some details on how 
 
 ## TL;DR
 
+Clone the repo:
+
     git clone https://github.com/unification-com/haiku-node-prototype
+
+Install Docker, and Docker Compose, then run:
+
     cd haiku-node-prototype
     make
     docker-compose --file Docker/docker-compose.yml up
