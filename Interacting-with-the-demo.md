@@ -134,6 +134,8 @@ will dump us in App3's Haiku Docker container.
 
 Requesting data is one of the fundamental aspects of the system. The `haiku` CLI tool can be used to simulate an App requesting data. Obviously, in the production version, the process of acquiring and validating data will be fully automated once the Haiku Node Server Software is installed and configured, and us running. However, for the prototype/demo, we need to run this manually.
 
+Additionally, it is to be noted that, for the purposes of the prototype, data is currently directly sourced from the database with each data request, and encrypted/sent to the data requester on the fly. Encryption, at this stage, happens at the app level - so, App3 is requesting data from App2, and App2 encrypts the data using App3's public key. The production software will have a more sophisticated encryption and storage mechanism in place.
+
 **Fetching a single user's data**
 We can request data from an app for a single user:
 
@@ -149,7 +151,10 @@ _In addition to checking user permissions, the Haiku Node will also call MOTHER 
 
 **Fetching all available data**
 
-## Decrypting and Viewing Data
+It is also possible to fetch all available data - for example, App3 can request data from App2 for all users who have granted it permission. The production version will have more fine-grained querying, which will allow data to be fetched, for example, for a certain time period, or country (if that data has been made available by the providing app)
 
+
+## Decrypting and Viewing Data
+Once data has been received, it's stored locally in its encrypted format.
 
 Now we know how to interact with the system, **on to a [[Full Demo Scenario]]**
