@@ -155,6 +155,14 @@ It is also possible to fetch all available data - for example, App3 can request 
 
 
 ## Decrypting and Viewing Data
-Once data has been received, it's stored locally in its encrypted format.
+Once data has been received, it's stored locally in its encrypted format. In order to actually view that data, the Haiku must use its private key to decrypt the data. This can be simulated using the `view` command:
+
+    haiku fetch [providing_app] [user_account] [data_dump_name]
+
+For example:
+
+    haiku view app2 user1 data-1
+
+will decrypt and output the data we requested in the previous `fetch` command example.
 
 Now we know how to interact with the system, **on to a [[Full Demo Scenario]]**
