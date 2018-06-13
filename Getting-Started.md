@@ -1,8 +1,8 @@
-### IMPORTANT: Ensure you have run through [[Installing Prerequisites]] before continuing!**
+### IMPORTANT: Ensure you have run through [[Installing Prerequisites]] before continuing!
 
 The following instructions assume the reader to be running either Linux, or OSX, and have a good knowledge of running commands in a terminal. A Windows guide will be made available in due course.
 
-First things first: Open a terminal!
+First things first: Open a terminal! (We recommend Terminator, since it allows multiple terminal windows)
 
 ## Clone the repo
 
@@ -12,3 +12,29 @@ The first thing you'll need to do is to clone the Haiku Node Prototype repositor
 
 then:
     cd haiku-node-prototype
+
+## Docker Containers Overview
+
+The Haiku Node Prototype implements several Docker containers to simulate different UApp servers within the Unification ecosystem, along with an EOS blockchain (within a nodeos container), keosd container and so on. The following Docker containers are created:
+
+1. db: A single container to house each demo app's source database
+2. nodeosd: the EOS Blockchain
+3. keosd: contains/controls the users' and apps' wallets
+4. haiku-appN: x3, for each of the three demo UApps
+    1. haiku-app1: UApp1 - a Fitness app and data producer
+    2. haiku-app2: UApp2 - an Imaging app and data producer
+    3. haiku-app3: UApp3 - A data consumer app, requesting data from #1 and #2
+5. babel: a container which simulates a user and their BABEL Wallet
+6. systemtest: used to initialise and test the composition, populate the environment with demo data etc.
+
+### Build the Docker Composition
+
+From the project root (`download_dir/haiku-node-prototype`), simply run:
+
+    make
+
+The first time this is run, depending on your system, this could take anywhere from 5 - 20 minutes, since it needs to configure each container (download and install the containers' dependencies etc.). However, each subsequent `make` should only take a few seconds.
+
+Once the `make` command has finished, you're ready to bring the system up, and begin interacting:
+
+    docker-compose --file Docker/docker-compose.yml up
