@@ -56,3 +56,8 @@ Test
 should output
 
     docker-compose version 1.21.2, build 1719ceb
+
+### Installing on Docker OSX
+
+Docker for Mac can be obtained from here:
+<https://docs.docker.com/docker-for-mac/>
