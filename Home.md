@@ -4,7 +4,7 @@ Welcome to the Haiku Node Prototype Wiki. Here, you'll find some details on how 
 
 **Please note: This is a PROTOTYPE/Proof of Concept, and is not the final, production code. The prototype has been written in Python to enable rapid development and testing of new features and concepts**
 
-## Contents
+## Wiki Contents
 
 1. [[Installing Prerequisites]] (do this first!)
 2. [[Getting Started - Initialising the Demo System]]
