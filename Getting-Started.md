@@ -1,4 +1,4 @@
-### IMPORTANT: Ensure you have [installed the prerequisites](Install Prerequisites) before continuing!**
+### IMPORTANT: Ensure you have [installed the prerequisites](Installing Prerequisites) before continuing!**
 
 The following instructions assume the reader to be running either Linux, or OSX, and have a good knowledge of running commands in a terminal. A Windows guide will be made available in due course.
 
