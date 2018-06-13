@@ -82,7 +82,7 @@ will return the UND balance for `user2`
 
 ## Changing UApp access permissions
 
-We can simulate users within the ecosystem granting and revoking access to their data held within Apps.
+We can simulate users within the ecosystem granting and revoking access to their data held within Apps. Granting and Revoking permission data is held within the providing App's Smart Contract, and the Haiku Node checks its permissions table with every data request.
 
 **Grant Access**
 
@@ -120,9 +120,36 @@ For example, `user1` transfers a _whopping_ 1UND to `user2`
 
 The `haiku` CLI tool can be used to simulate the actions a Haiku Server will undertake in order to request data from another App's Haiku Node, decrypt and view the data, and automatically transfer UND rewards to users/Apps when data has been received.
 
+In order to run any of the `haiku` commands, we need to be within one of the Haiku App Docker containers:
+
+    docker exec -it haiku-[app_name] /bin/bash
+
+Where `[app_name]` is `app1`, `app2` or `app3`, depending on which app is making data requests to other apps, for example:
+
+    docker exec -it haiku-app3 /bin/bash
+
+will dump us in App3's Haiku Docker container.
+
 ## Requesting data
+
+Requesting data is one of the fundamental aspects of the system. The `haiku` CLI tool can be used to simulate an App requesting data. Obviously, in the production version, the process of acquiring and validating data will be fully automated once the Haiku Node Server Software is installed and configured, and us running. However, for the prototype/demo, we need to run this manually.
+
+**Fetching a single user's data**
+We can request data from an app for a single user:
+
+    haiku fetch [providing_app] [user_account] [data_dump_name]
+
+For example:
+
+    haiku fetch app2 user1 data-1
+
+will request data about `user1` from `app2`. If `user1` has granted permission for `app3` to access data in `app2`, then the request will be fulfilled: `app2` will process the request, check their Smart Contract to see if `user1` has granted permission to `app3` to access their data, export and encrypt the data, and forward it to `app3`, who will then reward both `user1` and `app2` with the amount of UNDs they have specified in their Smart Contract rewards table.
+
+_In addition to checking user permissions, the Haiku Node will also call MOTHER (the Unification central Smart Contract) to see if the requesting app is both valid, and their Smart Contract code hash is valid._
+
+**Fetching all available data**
 
 ## Decrypting and Viewing Data
 
 
-**On to a [[Full Demo Scenario]]**
+Now we know how to interact with the system, **on to a [[Full Demo Scenario]]**
