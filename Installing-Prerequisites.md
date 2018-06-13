@@ -1,7 +1,18 @@
 ## Contents
 
-1. [Installing Docker](#installing-docker)
-2. [Clone the repo](#clone-the-repo)
+1. [Clone the repo](#clone-the-repo)
+2. [Installing Docker](#installing-docker)
+
+## Clone the repo
+
+The first thing you'll need to do is to clone the Haiku Node Prototype repository, so `mkdir` and `cd` into a suitable directory, then run:
+
+    git clone https://github.com/unification-com/haiku-node-prototype
+
+then:
+    cd haiku-node-prototype
+
+**Next: [[Getting Started - Initialising the Demo System]]**
 
 ## Installing Docker
 
@@ -66,14 +77,3 @@ should output
 
 Docker for Mac can be obtained from here:
 <https://docs.docker.com/docker-for-mac/>
-
-## Clone the repo
-
-The first thing you'll need to do is to clone the Haiku Node Prototype repository, so `mkdir` and `cd` into a suitable directory, then run:
-
-    git clone https://github.com/unification-com/haiku-node-prototype
-
-then:
-    cd haiku-node-prototype
-
-**Next: [[Getting Started - Initialising the Demo System]]**
