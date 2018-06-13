@@ -4,11 +4,12 @@
 
 1. [The Babel and Haiku CLI Tools](#The-Babel-and-Haiku-CLI-Tools)
 2. [Babel Command Overview](#babel-command-overview)
-    1. [Viewing data sources](#viewing-data-sources)
-    2. [Viewing permissions](#viewing-permissions)
-    3. [Viewing UND Balance](#viewing-und-Balance)
-    4. [Changing Uapp access permissions](#changing-uapp-access-permissions)
-    5. [Transferring UNDs](#transferring-unds)
+    1. [Running `babel`](#running-babel)
+    2. [Viewing data sources](#viewing-data-sources)
+    3. [Viewing permissions](#viewing-permissions)
+    4. [Viewing UND Balance](#viewing-und-Balance)
+    5. [Changing Uapp access permissions](#changing-uapp-access-permissions)
+    6. [Transferring UNDs](#transferring-unds)
 3. [Haiku Command Overview](#haiku-command-overview)
     1. [Requesting data](#requesting-data)
     2. [Decrypting and Viewing Data](#decrypting-and-viewing-data)
@@ -21,6 +22,12 @@ The `babel` and `haiku` CLI tools can be used to simulate the behaviour of an en
 # Babel Command Overview
 
 As an end user, `babel` can be used to view information what data an App is making available, where it's sourcing and requesting data (e.g. internally from its own database, or from another App), grant or deny access to data (for example, user1 wishes to deny App3 access to any data about them held in App1), view their UND balance, and transfer UNDs to another user
+
+## Running `babel`
+
+Before any of the following commands work, it's necessary to access the `babel` Docker container:
+
+    docker exec -it babel /bin/bash
 
 ## Viewing data sources
 
