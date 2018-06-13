@@ -61,3 +61,12 @@ should output
 
 Docker for Mac can be obtained from here:
 <https://docs.docker.com/docker-for-mac/>
+
+## Clone the repo
+
+The first thing you'll need to do is to clone the Haiku Node Prototype repository, so `mkdir` and `cd` into a suitable directory, then run:
+
+    git clone https://github.com/unification-com/haiku-node-prototype
+
+then:
+    cd haiku-node-prototype
