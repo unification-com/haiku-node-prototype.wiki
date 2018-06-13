@@ -41,4 +41,18 @@ This will take around 30 seconds or so. It will initialise the demo system, popu
 = on how to interact with the demo           =
 ==============================================
 ```
+
+### Bringing the system down
+
+At any time, you can stop the system with `Ctrl-C`
+
+### Subsequent running
+After you have initialised the system with the above commands once, it's good practice to remove orphans before bringing the system up again:
+
+    docker-compose --file Docker/docker-compose.yml down --remove-orphans
+
+There is a simple `bash` script included with the demo to cleanly initialise the system:
+
+    ./run_docker.sh
+
 **Next: [[Interacting with the demo]]**
