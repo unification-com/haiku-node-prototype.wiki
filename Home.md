@@ -23,4 +23,4 @@ Install Docker, and Docker Compose, then run:
     make
     docker-compose --file Docker/docker-compose.yml up
 
-Read [[Interacting with the demo]]
+Then read [[Interacting with the demo]]
