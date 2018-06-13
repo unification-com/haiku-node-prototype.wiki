@@ -9,3 +9,12 @@ Welcome to the Haiku Node Prototype Wiki. Here, you'll find some details on how 
 1. [[Installing Prerequisites]] (do this first!)
 2. [[Getting Started - Initialising the Demo System]]
 3. [[Interacting with the demo]]
+
+## TL;DR
+
+    git clone https://github.com/unification-com/haiku-node-prototype
+    cd haiku-node-prototype
+    make
+    docker-compose --file Docker/docker-compose.yml up
+
+Read [[Interacting with the demo]]
