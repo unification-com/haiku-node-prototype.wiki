@@ -38,3 +38,16 @@ The first time this is run, depending on your system, this could take anywhere f
 Once the `make` command has finished, you're ready to bring the system up, and begin interacting:
 
     docker-compose --file Docker/docker-compose.yml up
+
+This will take around 30 seconds or so. It will initialise the demo system, populate the databases, generate the necessary EOS accounts, wallets, UND Token, and so on, and run some unit tests to ensure it's all configured correctly. Once you see the following message, you'll be ready to interact with the demo:
+
+```
+==============================================
+= HAIKU NODE PROTOTYPE INITIALISED AND READY =
+= ------------------------------------------ =
+= You can now interact with the demo         =
+= system. Read the wiki for more details     =
+= on how to interact with the demo           =
+==============================================
+```
+
