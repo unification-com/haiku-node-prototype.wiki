@@ -9,6 +9,7 @@ Welcome to the Haiku Node Prototype Wiki. Here, you'll find some details on how 
 1. [[Installing Prerequisites]] (do this first!)
 2. [[Getting Started - Initialising the Demo System]]
 3. [[Interacting with the demo]]
+4. [[Full Demo Scenario]]
 
 ## TL;DR
 
