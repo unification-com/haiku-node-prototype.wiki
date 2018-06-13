@@ -4,15 +4,6 @@ The following instructions assume the reader to be running either Linux, or OSX,
 
 First things first: Open a terminal! (We recommend Terminator, since it allows multiple terminal windows)
 
-## Clone the repo
-
-The first thing you'll need to do is to clone the Haiku Node Prototype repository, so `mkdir` and `cd` into a suitable directory, then run:
-
-    git clone https://github.com/unification-com/haiku-node-prototype
-
-then:
-    cd haiku-node-prototype
-
 ## Docker Containers Overview
 
 The Haiku Node Prototype implements several Docker containers to simulate different UApp servers within the Unification ecosystem, along with an EOS blockchain (within a nodeos container), keosd container and so on. The following Docker containers are created:
