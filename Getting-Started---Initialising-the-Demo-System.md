@@ -41,4 +41,4 @@ This will take around 30 seconds or so. It will initialise the demo system, popu
 = on how to interact with the demo           =
 ==============================================
 ```
-
+**Next: [[Interacting with the demo]]**
