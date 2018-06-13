@@ -1,4 +1,7 @@
-# Installing Docker
+1. [Installing Docker](#installing-docker)
+2. [Clone the repo](#clone-the-repo)
+
+## Installing Docker
 
 Docker and Docker Compose are required to fully interact with the Haiku Node Prototype. On OSX and Linux, both are available from Docker CE. This
 software has been tested against `Docker 18.03.1-ce` and
