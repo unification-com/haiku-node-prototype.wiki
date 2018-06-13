@@ -124,6 +124,5 @@ The `haiku` CLI tool can be used to simulate the actions a Haiku Server will und
 
 ## Decrypting and Viewing Data
 
-# Full Demo Example
 
-We are going to demonstrate App3 consuming data from App1 and App2, and in the process modify some user permissions to show how data access can be controlled by the user.
+**On to a [[Full Demo Scenario]]**
