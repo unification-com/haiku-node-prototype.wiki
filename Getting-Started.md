@@ -1,1 +1,60 @@
 # Getting Started
+
+## Installing Docker
+
+Docker and Docker Compose are required to fully interact with the Haiku Node Prototype. On OSX and Linux, both are available from Docker CE. This
+software has been tested against `Docker 18.03.1-ce` and
+`Docker Compose 1.21.1`.
+
+### Installing Docker on Ubuntu based systems
+
+For full instructions on how to install Docker CE, see
+<https://docs.docker.com/install/linux/docker-ce/ubuntu/>
+
+Update apt
+
+    sudo apt-get update
+
+Install prerequisites
+
+    sudo apt-get install apt-transport-https ca-certificates curl software-properties-common
+
+Add Docker's GPG Key
+
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+
+Add the Docker CE Repo
+
+    sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+
+Update apt
+
+    sudo apt-get update
+
+Install
+
+    sudo apt-get install docker-ce
+
+Additional step - you may need to add your user to the docker group,
+then log out/in:
+
+    sudo adduser [username] docker
+
+Install the latest Docker Compose. For full instructions, see
+<https://docs.docker.com/compose/install/>
+
+Download the latest version
+
+    sudo curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
+
+Make executable
+
+    sudo chmod +x /usr/local/bin/docker-compose
+
+Test
+
+    docker-compose --version
+
+should output
+
+    docker-compose version 1.21.2, build 1719ceb
