@@ -6,7 +6,7 @@ First things first: Open a terminal! (We recommend [Terminator](https://gnometer
 
 ## Docker Containers Overview
 
-The Haiku Node Prototype implements several Docker containers to simulate different UApp servers within the Unification ecosystem, along with an EOS blockchain (within a nodeos container), keosd container and so on. The following Docker containers are created:
+The Haiku Node Prototype spawns several Docker containers to simulate different UApp servers within the Unification ecosystem, along with an EOS blockchain (within a nodeos container), keosd container and so on. The following Docker containers are created:
 
 1. db: A single container to house each demo app's source database
 2. nodeosd: the EOS Blockchain
