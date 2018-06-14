@@ -23,15 +23,15 @@ The `babel` and `haiku` CLI tools can be used to simulate the behaviour of an en
 
 # Babel Command Overview
 
-As an end user, `babel` can be used to view information what data an App is making available, where it's sourcing and requesting data (e.g. internally from its own database, or from another App), grant or deny access to data (for example, user1 wishes to deny App3 access to any data about them held in App1), view their UND balance, and transfer UNDs to another user
+As an end user, `babel` can be used to view information, such as what data an App is making available and from where it's sourcing and requesting data (e.g. internally from its own database, or from another App); grant or deny access to data (for example, user1 wishes to deny App3 access to any data about them held in App1); view UND balance; and transfer UNDs to another user account.
 
 ## Running `babel`
 
-For any of the following commands to work, it's necessary to access the `babel` Docker container:
+For any of the following commands to work, it's necessary to "log in" to the `babel` Docker container. In a second terminal, run:
 
     docker exec -it babel /bin/bash
 
-Once inside the container, we can run any of the following
+Once inside the container, we can run any of the following commands:
 
 ## Viewing data sources
 It is possible to view the data sources, and associated meta data schema templates for an app by running the `sources` command:
@@ -44,17 +44,24 @@ for example:
 
     babel sources app1
 
-will return information about the data App1 is making available in the Unification ecosystem (from its own sources), in addition to any data it may be requesting from other Apps in the Unificaiton ecosystem. In this case, App1 is only using its own database, and is not requesting data from any other apps
+will return information about the data App1 is making available in the Unification ecosystem (from its own sources), in addition to any data it may be requesting from other Apps in the Unificaiton ecosystem. In this case, App1 is using its own database, and has specified it is requesting data from App2 and App3.
 
-    babel sources app3
+Sample output:
 
-In this case, we can see that App3 is not making any of its own data available in the ecosystem, but is requesting data from app2 and app3.
+```
+A database source from app1.db1
+The schema for app1.db1 is <schema-template><fields><field><name>account_name</name><type>varchar</type><is-null>false</is-null><table>unification_lookup</table></field><field><name>Heartrate</name><type>int</type><is-null>true</is-null><table>data_1</table></field><field><name>GeoLocation</name><type>int</type><is-null>true</is-null><table>data_1</table></field><field><name>TimeStamp</name><type>int</type><is-null>true</is-null><table>data_1</table></field><field><name>Pulse</name><type>int</type><is-null>true</is-null><table>data_1</table></field></fields></schema-template>
+A contract source from app2
+A contract source from app3
+```
 
-All of this data is being held in the App's Unification Smart Contract, and `babel` is querying the Smart Contract.
+All of this information is being held in the App's Unification Smart Contract - `babel` is querying the Smart Contract. The information is therefore transparent, and a user can see what **_kind_** of data (if any) an app is making available to the Unification ecosystem. For example, App1 is making Heart rate, Pulse, Geo-location and an associated Timestamp available. 
+
+**IMPORTANT: THIS IS NOT THE ACTUAL DATA - IT IS ONLY METADATA, DESCRIBING WHAT TYPE OF DATA CAN BE REQUESTED. _REAL DATA IS NOT STORED ON THE BLOCKCHAIN!_**
 
 ## Viewing permissions
 
-There are currently three users in the demo environment, imaginatively called `user1`, `user2` and `user3`. We can simulate a user viewing the permissions they have granted/revoked for an app with the `permissions` command
+There are currently three users in the demo environment, imaginatively called `user1`, `user2` and `user3`, and three apps equally imaginatively called `app1`, `app2`, and `app3`. We can simulate a user viewing the permissions they have granted/revoked for the apps with the `permissions` command:
 
     babel permissions [user_account]
 
@@ -62,7 +69,19 @@ Where `[user_account]` is the EOS account name for the user (for example, `user1
 
     babel permissions user1
 
-simulates `user1` viewing their permissions in the ecosystem
+simulates `user1` viewing their permissions in the ecosystem.
+
+Sample output:
+
+```
+user1 Permissions overview:
+app1 GRANTED to read from app2
+app1 GRANTED to read from app3
+app2 GRANTED to read from app1
+app2 GRANTED to read from app3
+app3 GRANTED to read from app1
+app3 NOT GRANTED to read from app2
+```
 
 ## Viewing UND Balance
 
@@ -82,6 +101,12 @@ For example,
 
 will return the UND balance for `user2`
 
+Sample output:
+
+```
+user2 Balance: 2.0000 UND
+```
+
 ## Changing UApp access permissions
 
 We can simulate users within the ecosystem granting and revoking access to their data held within Apps. Granting and Revoking permission data is held within the providing App's Smart Contract, and the Haiku Node checks its permissions table with every data request.
@@ -92,9 +117,18 @@ The `grant` command can be used to simulate a user granting access for an App to
 
      babel grant [providing_app] [requesting_app] [user_account] [wallet_password]
 
-For example, `user2` wishes to grant `app3` access to their data held in `app1`:
+For example, `user1` now wishes to grant `app3` access to their data held in `app2`:
 
-     babel grant app1 app3 user2 PW5JRx3hihCz33R9Tm9uTQGPJj7UFA54nUjcgGkq3PYBy5iQXTsCG
+     babel grant app2 app3 user1 PW5JRx3hihCz33R9Tm9uTQGPJj7UFA54nUjcgGkq3PYBy5iQXTsCG
+
+Sample output:
+
+```
+user1 is granting app3 access to their data held in app2:
+Grant succeeded
+```
+
+This permission change has now been written to App2's Smart Contract.
 
 **Revoke Access**
 
@@ -106,23 +140,43 @@ For example, `user2` wishes to revoke access for `app3` to their data held in `a
 
      babel revoke app1 app3 user2 PW5JRx3hihCz33R9Tm9uTQGPJj7UFA54nUjcgGkq3PYBy5iQXTsCG
 
+Sample output:
+
+```
+user2 is revoking access from app3 to their data in held app1:
+Revoke succeeded
+```
+
 ## Transferring UNDs
 
 Assuming a user has enough UNDs, they can transfer them to another user using `babel`
 
     babel transfer [from] [to] [amount] [wallet_password]
 
-For example, `user1` transfers a _whopping_ 1UND to `user2`
+For example, `user1` transfers a _whopping_ 1 UND to `user2`
 
     babel transfer user1 user2 1 PW5KZ2g5KuwVw2QhjNGn9aBbiSGsf3uq5HTigWohM6P7H767kw3dx
 
 `[amount]` can be an integer, or a float (up to 4 decimal places).
 
+Sample output:
+
+```
+user1 is transferring 1.0000 UNDto user2:
+user1 Old Balance: 4.0000 UND
+user2 Old Balance: 2.0000 UND
+Transfer result: #    unif.token <= unif.token::transfer         {"from":"user1","to":"user2","quantity":"1.0000 UND","memo":"UND transfer"}
+#         user1 <= unif.token::transfer         {"from":"user1","to":"user2","quantity":"1.0000 UND","memo":"UND transfer"}
+#         user2 <= unif.token::transfer         {"from":"user1","to":"user2","quantity":"1.0000 UND","memo":"UND transfer"}
+user1 New Balance: 3.0000 UND
+user2 New Balance: 3.0000 UND
+```
+
 # Haiku Command Overview
 
 The `haiku` CLI tool can be used to simulate the actions a Haiku Server will undertake in order to request data from another App's Haiku Node, decrypt and view the data, and automatically transfer UND rewards to users/Apps when data has been received.
 
-In order to run any of the `haiku` commands, we need to be within one of the Haiku App Docker containers:
+In order to run any of the `haiku` commands, we need to be within one of the Haiku App Docker containers. Open a new terminal, and run:
 
     docker exec -it haiku-[app_name] /bin/bash
 
@@ -130,15 +184,14 @@ Where `[app_name]` is `app1`, `app2` or `app3`, depending on which app is making
 
     docker exec -it haiku-app3 /bin/bash
 
-will dump us in App3's Haiku Docker container.
+will place us in App3's Haiku Docker container (which is emulating a real App server somewhere)
 
 ## Requesting data
 
-Requesting data is one of the fundamental aspects of the system. The `haiku` CLI tool can be used to simulate an App requesting data. Obviously, in the production version, the process of acquiring and validating data will be fully automated once the Haiku Node Server Software is installed and configured, and us running. However, for the prototype/demo, we need to run this manually.
-
-Additionally, it is to be noted that, for the purposes of the prototype, data is currently directly sourced from the database with each data request, and encrypted/sent to the data requester on the fly. Encryption, at this stage, happens at the app level - so, App3 is requesting data from App2, and App2 encrypts the data using App3's public key. The production software will have a more sophisticated encryption and storage mechanism in place.
+Requesting data is one of the fundamental aspects of the system. The `haiku` CLI tool can be used to simulate an App requesting data. Obviously, in the production version, the process of acquiring and validating data will be fully automated once the Haiku Node Server Software is installed and configured, and us running. However, for the prototype/demo, we need to run this process manually.
 
 **Fetching a single user's data**
+
 We can request data from an app for a single user:
 
     haiku fetch [providing_app] [data_dump_name] --user [user_account]
@@ -151,7 +204,14 @@ For example:
 
 will request data about `user1` from `app2`. If `user1` has granted permission for `app3` to access data in `app2`, then the request will be fulfilled: `app2` will process the request, check their Smart Contract to see if `user1` has granted permission to `app3` to access their data, export and encrypt the data, and forward it to `app3`, who will then reward both `user1` and `app2` with the amount of UNDs they have specified in their Smart Contract rewards table.
 
-_In addition to checking user permissions, the Haiku Node will also call MOTHER (the Unification controlled "central" Smart Contract) to see if the requesting app is both valid (according to Unification), and their Smart Contract code hash is valid. Any invalid apps, or apps whose deployed Smart Contract code hash does not match that held in Mother automatically have their data requests rejected, before any user permission query even takes place_
+Sample output:
+
+```
+App app3 is requesting data from app2 for user1
+Data written to /tmp/app2-request-app2-user1-data1.dump
+```
+
+_In addition to checking user permissions, the Haiku Node will also call MOTHER (the Unification controlled "central" Smart Contract, deployed on the `unif.mother` EOS account in the demo) to see if the requesting app is both valid (according to Unification), and their Smart Contract code hash is valid. Any invalid apps, or apps whose deployed Smart Contract code hash does not match that held in Mother automatically have their data requests rejected, before any user permission query even takes place_
 
 **Fetching all available data**
 
@@ -163,8 +223,16 @@ for example
 
     haiku fetch app2 app2-data1.dump
 
+Sample output:
+
+```
+App app3 is requesting data from app2 for all users
+Data written to /tmp/app2-request-app2-data1.dump
+```
+
 ## Decrypting and Viewing Data
-Once data has been received, it's stored locally in its encrypted format. In order to actually view that data, the Haiku must use its private key to decrypt the data. This can be simulated using the `view` command:
+
+Once data has been received, it's stored locally in its encrypted format. In order to actually view that data, the Haiku must use its private key to decrypt the data (well, technically, it's using its private key to decrypt the random key used to encrypt the actual data). This can be simulated using the `view` command:
 
     haiku view [providing_app] [data_dump_name]
 
@@ -175,5 +243,13 @@ For example:
     haiku view app2 app2-user1-data1.dump
 
 will decrypt and output the data we requested in the previous `fetch` command example, to the console.
+
+Sample output:
+
+```
+<data><from>app1</from><timestamp>1528983521</timestamp><unification_users><unification_user>user1</unification_user></unification_users><rows><row><field><field_name>account_name</field_name><value>user1</value><type>str</type></field><field><field_name>Heartrate</field_name><value>223</value><type>int</type></field><field><field_name>GeoLocation</field_name><value>224344</value><type>int</type></field><field><field_name>b'TimeStamp'</field_name><value>2018-06-14 13:37:23</value><type>datetime</type></field><field><field_name>Pulse</field_name><value>12</value><type>int</type></field></row>
+...
+</rows?</data>
+```
 
 Now we know how to interact with the system, **on to a [[Full Demo Scenario]]**
