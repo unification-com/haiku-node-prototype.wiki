@@ -36,7 +36,7 @@ Once the `make` command has finished, you're ready to bring the system up (again
 
 This will take around 60 seconds or so. It will initialise the demo system, spawn the Docker containers, populate the databases, generate the necessary EOS accounts, wallets, UND Token, deploy the Smart Contracts, copy demo files, et cetera, et cetera, and so on and so forth... and finally run some unit tests to ensure it's all copied over, and configured correctly.
 
-_Keep watching the console..._ Once you see the following message, you'll be able to interact with the demo:
+_**Keep watching the console...!**_ Once you see the following message, you'll be able to interact with the demo:
 
 ```
 ==============================================
