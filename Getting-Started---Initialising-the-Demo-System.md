@@ -2,7 +2,7 @@
 
 The following instructions assume the reader to be running either Linux, or OSX, and have a good knowledge of running commands in a terminal. A Windows guide will be made available in due course.
 
-First things first: Open a terminal! (We recommend Terminator, since it allows multiple terminal windows in individual panes within the same window - you'll need at least two or three terminals open)
+First things first: Open a terminal! (We recommend [Terminator](https://gnometerminator.blogspot.com/p/introduction.html) for Linux, since it allows multiple terminal windows in individual panes within the same window - you'll need at least two or three terminals open)
 
 ## Docker Containers Overview
 
