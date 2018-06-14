@@ -18,7 +18,7 @@ The Haiku Node Prototype spawns several Docker containers to simulate different 
 5. babel: a container which simulates a user and their BABEL Wallet
 6. systemtest: used to initialise and test the composition, populate the environment with demo data etc.
 
-### Build the Docker Composition
+### Build and bring up the Docker Composition
 
 First, we need to create a `HAIKU_ROOT` ENV variable, which is used by the Docker composition to copy some of the demo files over, so from the project root (`your/download/dir/haiku-node-prototype`), run:
 
