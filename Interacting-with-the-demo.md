@@ -68,7 +68,7 @@ The `balance` command can be used to simulate a user viewing their UND Token bal
 
     babel balance [user_account] [wallet_password]
 
-Where `[user_account] is the EOS account name for the user (for example, `user1`), and `[wallet_password]` is the, well, Wallet Password. Here's a list of wallet passwords configured for the demo environment:
+Where `[user_account]` is the EOS account name for the user (for example, `user1`), and `[wallet_password]` is the, well, Wallet Password. Here's a list of wallet passwords configured for the demo environment:
 
     user1: PW5KZ2g5KuwVw2QhjNGn9aBbiSGsf3uq5HTigWohM6P7H767kw3dx
     user2: PW5JRx3hihCz33R9Tm9uTQGPJj7UFA54nUjcgGkq3PYBy5iQXTsCG
