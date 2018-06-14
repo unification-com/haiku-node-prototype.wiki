@@ -10,6 +10,7 @@ Welcome to the Haiku Node Prototype Wiki. Here, you'll find some details on how 
 2. [[Getting Started - Initialising the Demo System]]
 3. [[Interacting with the demo]]
 4. [[Full Demo Scenario]]
+5. [[Modifying demo_config.json]] (Advanced usage)
 
 ## TL;DR
 
