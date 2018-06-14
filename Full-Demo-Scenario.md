@@ -38,11 +38,11 @@ We're going to start off by mimicking `app3`, requesting data from `app1`, using
 
 Followed by:
 
-    haiku fetch app1 app1-data1.dump
+    haiku fetch app1 app1-data1.dat
 
 and finally:
 
-    haiku view app1 app1-data1.dump
+    haiku view app1 app1-data1.dat
 
 Looking at the output from the `view` command, we can see that `user1` and `user2` have granted permission to `app3`, and their data is available. `user3` however, hasn't.
 
@@ -74,11 +74,11 @@ Run the `babel permissions` command again to see how they have changed.
 
 With these new permission changes, let's simulate `app3`, requesting data from `app1` again:
 
-    haiku fetch app1 app1-data2.dump
+    haiku fetch app1 app1-data2.dat
 
 followed by
 
-    haiku view app1 app1-data2.dump
+    haiku view app1 app1-data2.dat
 
 (note we're saving data to `data2` this time)
 
