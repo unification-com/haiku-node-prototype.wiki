@@ -2,9 +2,9 @@
 
 ### Regenerating Static Resources
 
-Often, when the contents of `demo_config.json` is changed, the lookup
-databases need to be regenerated, and commited. The simplest way to do
-this is:
+Often, when the contents of `demo_config.json` is modified, the lookup
+databases used internally by each app need to be regenerated, and copied 
+over to the app Docker containers. The simplest way to do this is:
 
 Bring the composition up and open a bash process in the `systemtest`
 container:
