@@ -230,6 +230,8 @@ App app3 is requesting data from app2 for all users
 Data written to /tmp/app2-request-app2-data1.dump
 ```
 
+**Note:** An `app` can't request data from itself - the request will always fail.
+
 ## Decrypting and Viewing Data
 
 Once data has been received, it's stored locally in its encrypted format. In order to actually view that data, the Haiku must use its private key to decrypt the data (well, technically, it's using its private key to decrypt the random key used to encrypt the actual data). This can be simulated using the `view` command:
