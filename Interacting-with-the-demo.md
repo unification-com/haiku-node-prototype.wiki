@@ -19,6 +19,8 @@
 
 The `babel` and `haiku` CLI tools can be used to simulate the behaviour of an end user, and a UApp's Haiku Server respectively.
 
+**It's probably a good idea to open a terminal window for _each_ CLI tool (in addition to the one (hopefully!) already open and running the Docker containers)**
+
 # Babel Command Overview
 
 As an end user, `babel` can be used to view information what data an App is making available, where it's sourcing and requesting data (e.g. internally from its own database, or from another App), grant or deny access to data (for example, user1 wishes to deny App3 access to any data about them held in App1), view their UND balance, and transfer UNDs to another user
