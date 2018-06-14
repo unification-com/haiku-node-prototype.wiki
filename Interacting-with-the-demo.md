@@ -200,7 +200,7 @@ where `[data_dump_name]` is any `string`, which will be used as the filename to 
 
 For example:
 
-    haiku fetch app2 app2-user1-data1.dump --user user1
+    haiku fetch app2 app2-user1-data1.dat --user user1
 
 will request data about `user1` from `app2`. If `user1` has granted permission for `app3` to access data in `app2`, then the request will be fulfilled: `app2` will process the request, check their Smart Contract to see if `user1` has granted permission to `app3` to access their data, export and encrypt the data, and forward it to `app3`, who will then reward both `user1` and `app2` with the amount of UNDs they have specified in their Smart Contract rewards table.
 
@@ -208,7 +208,7 @@ Sample output:
 
 ```
 App app3 is requesting data from app2 for user1
-Data written to /tmp/app2-request-app2-user1-data1.dump
+Data written to /tmp/app2-request-app2-user1-data1.dat
 ```
 
 _In addition to checking user permissions, the Haiku Node will also call MOTHER (the Unification controlled "central" Smart Contract, deployed on the `unif.mother` EOS account in the demo) to see if the requesting app is both valid (according to Unification), and their Smart Contract code hash is valid. Any invalid apps, or apps whose deployed Smart Contract code hash does not match that held in Mother automatically have their data requests rejected, before any user permission query even takes place_
@@ -221,13 +221,13 @@ It is also possible to fetch all available data - for example, App3 can request 
 
 for example
 
-    haiku fetch app2 app2-data1.dump
+    haiku fetch app2 app2-data1.dat
 
 Sample output:
 
 ```
 App app3 is requesting data from app2 for all users
-Data written to /tmp/app2-request-app2-data1.dump
+Data written to /tmp/app2-request-app2-data1.dat
 ```
 
 **Note:** An `app` can't request data from itself - the request will always fail.
@@ -242,7 +242,7 @@ where `[data_dump_name]` matches what was passed to the previous `fetch` command
 
 For example:
 
-    haiku view app2 app2-user1-data1.dump
+    haiku view app2 app2-user1-data1.dat
 
 will decrypt and output the data we requested in the previous `fetch` command example, to the console.
 
