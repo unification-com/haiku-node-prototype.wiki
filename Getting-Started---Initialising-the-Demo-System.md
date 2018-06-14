@@ -20,17 +20,23 @@ The Haiku Node Prototype implements several Docker containers to simulate differ
 
 ### Build the Docker Composition
 
-From the project root (`download_dir/haiku-node-prototype`), simply run:
+First, we need to create a `HAIKU_ROOT` ENV variable, which is used by the Docker composition to copy some of the demo files over, so from the project root (`your/download/dir/haiku-node-prototype`), run:
+
+    export HAIKU_ROOT=$(pwd)
+
+Next, again from the project root (`your/download/dir/haiku-node-prototype`), simply run:
 
     make
 
-The first time this is run, depending on your system, this could take anywhere from 5 - 20 minutes, since it needs to configure each container (download and install the containers' dependencies etc.). However, each subsequent `make` should only take a few seconds.
+The first time this is run, depending on your system, this could take anywhere from 5 - 20 minutes, since it needs to configure each container (download and install the containers' dependencies etc.), so go and make a brew. Each subsequent `make`, however, should only take a few seconds.
 
-Once the `make` command has finished, you're ready to bring the system up, and begin interacting:
+Once the `make` command has finished, you're ready to bring the system up (again, from the project root), and begin interacting:
 
     docker-compose --file Docker/docker-compose.yml up
 
-This will take around 30 seconds or so. It will initialise the demo system, populate the databases, generate the necessary EOS accounts, wallets, UND Token, and so on, and run some unit tests to ensure it's all configured correctly. Once you see the following message, you'll be ready to interact with the demo:
+This will take around 60 seconds or so. It will initialise the demo system, spawn the Docker containers, populate the databases, generate the necessary EOS accounts, wallets, UND Token, deploy the Smart Contracts, copy demo files, et cetera, et cetera, and so on and so forth... and finally run some unit tests to ensure it's all copied over, and configured correctly.
+
+Keep watching the console... Once you see the following message, you'll be ready to interact with the demo:
 
 ```
 ==============================================
@@ -42,6 +48,8 @@ This will take around 30 seconds or so. It will initialise the demo system, popu
 ==============================================
 ```
 
+Waiting isn't particularly exciting, but it's _really_ important to wait for the system to be fully configured - it's not going to work very well, for example, if the Smart Contracts haven't yet been deployed.
+
 ### Bringing the system down
 
 At any time, you can stop the system with `Ctrl-C`
@@ -51,7 +59,7 @@ After you have initialised the system with the above commands once, it's good pr
 
     docker-compose --file Docker/docker-compose.yml down --remove-orphans
 
-There is a simple `bash` script included with the demo to cleanly initialise the system:
+There is a simple `bash` script included with the demo to cleanly initialise the system, which does _all_ of the above (except waiting) for you:
 
     ./run_docker.sh
 
