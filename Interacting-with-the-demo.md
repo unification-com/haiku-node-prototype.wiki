@@ -141,9 +141,11 @@ We can request data from an app for a single user:
 
     haiku fetch [providing_app] [data_dump_name] --user [user_account]
 
+where `[data_dump_name]` is any `string`, which will be used as the filename to save the data to
+
 For example:
 
-    haiku fetch app2 data-1 --user user1
+    haiku fetch app2 app2-user1-data1.dump --user user1
 
 will request data about `user1` from `app2`. If `user1` has granted permission for `app3` to access data in `app2`, then the request will be fulfilled: `app2` will process the request, check their Smart Contract to see if `user1` has granted permission to `app3` to access their data, export and encrypt the data, and forward it to `app3`, who will then reward both `user1` and `app2` with the amount of UNDs they have specified in their Smart Contract rewards table.
 
@@ -151,18 +153,25 @@ _In addition to checking user permissions, the Haiku Node will also call MOTHER 
 
 **Fetching all available data**
 
-It is also possible to fetch all available data - for example, App3 can request data from App2 for all users who have granted it permission. The production version will have more fine-grained querying, which will allow data to be fetched, for example, for a certain time period, or country (if that data has been made available by the providing app)
+It is also possible to fetch all available data - for example, App3 can request data from App2 for all users who have granted it permission. The production version will have more fine-grained querying, which will allow data to be fetched, for example, for a certain time period, or country (if that data has been made available by the providing app). For the purposes of the prototype, we're just grabbing all available data:
 
+    haiku fetch [providing_app] [data_dump_name]
+
+for example
+
+    haiku fetch app2 app2-data1.dump
 
 ## Decrypting and Viewing Data
 Once data has been received, it's stored locally in its encrypted format. In order to actually view that data, the Haiku must use its private key to decrypt the data. This can be simulated using the `view` command:
 
-    haiku fetch [providing_app] [data_dump_name]
+    haiku view [providing_app] [data_dump_name]
+
+where `[data_dump_name]` matches what was passed to the previous `fetch` command
 
 For example:
 
-    haiku view app2 data-1
+    haiku view app2 app2-user1-data1.dump
 
-will decrypt and output the data we requested in the previous `fetch` command example.
+will decrypt and output the data we requested in the previous `fetch` command example, to the console.
 
 Now we know how to interact with the system, **on to a [[Full Demo Scenario]]**
