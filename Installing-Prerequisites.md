@@ -10,6 +10,7 @@ The first thing you'll need to do is to clone the Haiku Node Prototype repositor
     git clone https://github.com/unification-com/haiku-node-prototype
 
 then:
+
     cd haiku-node-prototype
 
 **Next: [[Getting Started - Initialising the Demo System]]**
