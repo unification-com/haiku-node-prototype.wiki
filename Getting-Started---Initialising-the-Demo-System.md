@@ -28,15 +28,15 @@ Next, again from the project root (`your/download/dir/haiku-node-prototype`), si
 
     make
 
-The first time this is run, depending on your system, this could take anywhere from 5 - 20 minutes, since it needs to configure each container (download and install the containers' dependencies etc.), so go and make a brew. Each subsequent `make`, however, should only take a few seconds.
+The first time this is run, depending on your system, this could take anywhere from 5 - 20 minutes, since it needs to configure each container (download, build/compile and install the Haiku Node's dependencies etc. within the containers), so you may want to take this opportunity to make a brew. Each subsequent `make`, however, should only take a few seconds.
 
-Once the `make` command has finished, you're ready to bring the system up (again, from the project root), and begin interacting:
+Once the `make` command has finished, you're ready to bring the system up (again, from the project root), and begin interacting with it:
 
     docker-compose --file Docker/docker-compose.yml up
 
 This will take around 60 seconds or so. It will initialise the demo system, spawn the Docker containers, populate the databases, generate the necessary EOS accounts, wallets, UND Token, deploy the Smart Contracts, copy demo files, et cetera, et cetera, and so on and so forth... and finally run some unit tests to ensure it's all copied over, and configured correctly.
 
-Keep watching the console... Once you see the following message, you'll be ready to interact with the demo:
+_Keep watching the console..._ Once you see the following message, you'll be able to interact with the demo:
 
 ```
 ==============================================
@@ -52,14 +52,15 @@ Waiting isn't particularly exciting, but it's _really_ important to wait for the
 
 ### Bringing the system down
 
-At any time, you can stop the system with `Ctrl-C`
+At any time, you can bring down the system with `Ctrl-C`
 
 ### Subsequent running
-After you have initialised the system with the above commands once, it's good practice to remove orphans before bringing the system up again:
+
+After you have initialised the system with the above commands once, it's a good idea to remove orphans prior to bringing the system up again:
 
     docker-compose --file Docker/docker-compose.yml down --remove-orphans
 
-There is a simple `bash` script included with the demo to cleanly initialise the system, which does _all_ of the above (except waiting) for you:
+There is a simple `bash` script included with the demo (in the project root) to cleanly initialise the system, which does _all_ of the above (except waiting) for you:
 
     ./run_docker.sh
 
