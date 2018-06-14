@@ -13,8 +13,6 @@ then:
 
     cd haiku-node-prototype
 
-**Next: [[Getting Started - Initialising the Demo System]]**
-
 ## Installing Docker
 
 Docker and Docker Compose are required to fully interact with the Haiku Node Prototype. On OSX and Linux, both are available from Docker CE. This
@@ -78,3 +76,5 @@ should output
 
 Docker for Mac can be obtained from here:
 <https://docs.docker.com/docker-for-mac/>
+
+**Next: [[Getting Started - Initialising the Demo System]]**
