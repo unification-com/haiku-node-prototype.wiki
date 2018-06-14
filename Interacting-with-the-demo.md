@@ -139,11 +139,11 @@ Additionally, it is to be noted that, for the purposes of the prototype, data is
 **Fetching a single user's data**
 We can request data from an app for a single user:
 
-    haiku fetch [providing_app] [user_account] [data_dump_name]
+    haiku fetch [providing_app] [data_dump_name] --user [user_account]
 
 For example:
 
-    haiku fetch app2 user1 data-1
+    haiku fetch app2 data-1 --user user1
 
 will request data about `user1` from `app2`. If `user1` has granted permission for `app3` to access data in `app2`, then the request will be fulfilled: `app2` will process the request, check their Smart Contract to see if `user1` has granted permission to `app3` to access their data, export and encrypt the data, and forward it to `app3`, who will then reward both `user1` and `app2` with the amount of UNDs they have specified in their Smart Contract rewards table.
 
@@ -157,11 +157,11 @@ It is also possible to fetch all available data - for example, App3 can request 
 ## Decrypting and Viewing Data
 Once data has been received, it's stored locally in its encrypted format. In order to actually view that data, the Haiku must use its private key to decrypt the data. This can be simulated using the `view` command:
 
-    haiku fetch [providing_app] [user_account] [data_dump_name]
+    haiku fetch [providing_app] [data_dump_name]
 
 For example:
 
-    haiku view app2 user1 data-1
+    haiku view app2 data-1
 
 will decrypt and output the data we requested in the previous `fetch` command example.
 
