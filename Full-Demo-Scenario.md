@@ -1,6 +1,6 @@
 # Full Demo Example
 
-We are going to demonstrate App3 consuming data from App1 and App2, and in the process modify some user permissions to show how data access can be controlled by the user.
+We are going to demonstrate `app3` consuming data from `app1`, and in the process modify some permissions to show how data access can be controlled by the _user_, thereby restricting access to their data.
 
 ## 1. Initialise the system
 
