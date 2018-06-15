@@ -50,6 +50,8 @@ _**Keep watching the console...!**_ Once you see the following message, you'll b
 
 This should appear around the time **block #100** is produced. Waiting isn't particularly exciting, but it's _really_ important to wait for the system to be fully configured - it's not going to work very well, for example, if the Smart Contracts haven't yet been deployed.
 
+Hopefully, you should see continuously scrolling messages after the `HAIKU NODE PROTOTYPE INITIALISED AND READY` message. This just means that the `nodeosd` container, which is running the self-contained EOS blockchain, is successfully producing new blocks (every 500ms).
+
 ### Bringing the system down
 
 At any time, you can bring down the system with <kbd>Ctrl</kbd> + <kbd>C</kbd>
