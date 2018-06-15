@@ -17,7 +17,7 @@
 
 # The Babel and Haiku CLI Tools
 
-The `babel` and `haiku` CLI tools can be used to simulate the behaviour of an end user, and a UApp's Haiku Server respectively.
+The `babel` and `haiku` CLI tools can be used to simulate the behaviour of an end user, and an `app`'s Haiku Server respectively.
 
 **It's probably a good idea to open a terminal window for _each_ CLI tool (in addition to the one (hopefully!) already open and running the Docker containers). Don't quit the terminal currently running the Docker Composition from the previous steps!**
 
@@ -27,7 +27,7 @@ If you have't already, bring up the composition. In a terminal, from the root of
 
 # Babel CLI Tool Overview
 
-As an end user, `babel` can be used to view information, such as what data an App is making available and from where it's sourcing and requesting data (e.g. internally from its own database, or from another App); grant or deny access to data (for example, user1 wishes to deny App3 access to any data about them held in App1); view UND balance; and transfer UNDs to another user account.
+As an end user, `babel` can be used to view information, such as what data an App is making available and from where it's sourcing and requesting data (e.g. internally from its own database, or from another `app`); grant or deny access to data (for example, `user1` wishes to deny `app3` access to any data about them held in `app1`); view UND balance; and transfer UNDs to another user account.
 
 ## Running `babel`
 
@@ -42,13 +42,13 @@ It is possible to view the data sources, and associated meta data schema templat
 
     babel sources [app_account]
 
-Where `[app_account]` is the EOS account name of the App's Unification Smart Contract
+Where `[app_account]` is the EOS account name of the `app`'s Unification Smart Contract
 
 for example:
 
     babel sources app1
 
-will return information about the data App1 is making available in the Unification ecosystem (from its own sources), in addition to any data it may be requesting from other Apps in the Unificaiton ecosystem. In this case, App1 is using its own database, and has specified it is requesting data from App2 and App3.
+will return information about the data `app1` is making available in the Unification ecosystem (from its own sources), in addition to any data it may be requesting from other `apps` in the Unificaiton ecosystem. In this case, `app1` is using its own database, and has specified it is requesting data from `app2` and `app3`.
 
 Sample output:
 
@@ -59,7 +59,7 @@ A contract source from app2
 A contract source from app3
 ```
 
-All of this information is being held in the App's Unification Smart Contract - `babel` is querying the Smart Contract. The information is therefore transparent, and a user can see what **_kind_** of data (if any) an app is making available to the Unification ecosystem. For example, App1 is making Heart rate, Pulse, Geo-location and an associated Timestamp available. 
+All of this information is being held in the `app`'s Unification Smart Contract - `babel` is querying the Smart Contract. The information is therefore transparent, and a user can see what **_kind_** of data (if any) an app is making available to the Unification ecosystem. For example, `app1` is making Heart rate, Pulse, Geo-location and an associated Timestamp available. 
 
 **IMPORTANT: THIS IS NOT THE ACTUAL DATA - IT IS ONLY METADATA, DESCRIBING WHAT TYPE OF DATA CAN BE REQUESTED. _REAL DATA IS NOT STORED ON THE BLOCKCHAIN!_**
 
@@ -113,11 +113,11 @@ user2 Balance: 2.0000 UND
 
 ## Changing UApp access permissions
 
-We can simulate users within the ecosystem granting and revoking access to their data held within Apps. Granting and Revoking permission data is held within the providing App's Smart Contract, and the Haiku Node checks its permissions table with every data request.
+We can simulate users within the ecosystem granting and revoking access to their data held within `apps`. Granting and Revoking permission data is held within the providing App's Smart Contract, and the Haiku Node checks its permissions table with every data request.
 
 **Grant Access**
 
-The `grant` command can be used to simulate a user granting access for an App to access their data in another App:
+The `grant` command can be used to simulate a user granting access for an App to access their data in another `app`:
 
      babel grant [providing_app] [requesting_app] [user_account] [wallet_password]
 
@@ -132,7 +132,7 @@ user1 is granting app3 access to their data held in app2:
 Grant succeeded
 ```
 
-This permission change has now been written to App2's Smart Contract.
+This permission change has now been written to `app2`'s Smart Contract.
 
 **Revoke Access**
 
@@ -178,25 +178,25 @@ user2 New Balance: 3.0000 UND
 
 # Haiku CLI Tool Overview
 
-The `haiku` CLI tool can be used to simulate the actions a Haiku Server will undertake in order to request data from another App's Haiku Node, decrypt and view the data, and automatically transfer UND rewards to users/Apps when data has been received.
+The `haiku` CLI tool can be used to simulate the actions a Haiku Server will undertake in order to request data from another `app`'s Haiku Node, decrypt and view the data, and automatically transfer UND rewards to `users`/`apps` when data has been received.
 
 In order to run any of the `haiku` commands, we need to be within one of the Haiku App Docker containers. Open a **new** terminal, and run:
 
     docker exec -it haiku-[app_name] /bin/bash
 
-Where `[app_name]` is `app1`, `app2` or `app3`, depending on which app is making data requests to other apps, for example:
+Where `[app_name]` is `app1`, `app2` or `app3`, depending on which app is making data requests to other `apps`, for example:
 
     docker exec -it haiku-app3 /bin/bash
 
-will place us in App3's Haiku Docker container (which is emulating a real App server somewhere)
+will place us in `app3`'s Haiku Docker container (which is emulating a real App server somewhere)
 
 ## Requesting data
 
-Requesting data is one of the fundamental aspects of the system. The `haiku` CLI tool can be used to simulate an App requesting data. Obviously, in the production version, the process of acquiring and validating data will be fully automated once the Haiku Node Server Software is installed and configured, and us running. However, for the prototype/demo, we need to run this process manually.
+Requesting data is one of the fundamental aspects of the system. The `haiku` CLI tool can be used to simulate an `app` requesting data. Obviously, in the production version, the process of acquiring and validating data will be fully automated once the Haiku Node Server Software is installed and configured, and us running. However, for the prototype/demo, we need to run this process manually.
 
 **Fetching a single user's data**
 
-We can request data from an app for a single user:
+We can request data from an `app` for a single `user`:
 
     haiku fetch [providing_app] [data_dump_name] --user [user_account]
 
@@ -219,7 +219,7 @@ _In addition to checking user permissions, the Haiku Node will also call MOTHER 
 
 **Fetching all available data**
 
-It is also possible to fetch all available data - for example, App3 can request data from App2 for all users who have granted it permission. The production version will have more fine-grained querying, which will allow data to be fetched, for example, for a certain time period, or country (if that data has been made available by the providing app). For the purposes of the prototype, we're just grabbing all available data:
+It is also possible to fetch all available data - for example, `app3` can request data from `app2` for all `users` who have granted it permission. The production version will have more fine-grained querying, which will allow data to be fetched, for example, for a certain time period, or country (if that data has been made available by the providing app). For the purposes of the prototype, we're just grabbing all available data:
 
     haiku fetch [providing_app] [data_dump_name]
 
