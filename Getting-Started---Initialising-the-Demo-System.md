@@ -68,4 +68,6 @@ There is a simple `bash` script included with the demo (in the project root) to 
 
     ./run_docker.sh
 
+**Note:** The blockchain data (Smart Contracts, UND balances etc.) is _not_ persistent between Docker Composition sessions. Each time you run the demo, a new blockchain is "created", and populated based on the demo configuration files.
+
 **Next: [[Interacting with the demo]]**
