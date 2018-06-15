@@ -4,7 +4,7 @@ We are going to demonstrate `app3` requesting and consuming data from `app1`, an
 
 ## 1. Initialise the system
 
-First, open a few terminal windows (or Terminator, with 4 panes). If you haven't already, from the project root, bring up the Docker composition:
+First, open a few terminal windows (or Terminator, with 4 panes). In the **first** terminal, if you haven't already, from the project root, bring up the Docker composition:
 
     ./run_docker.sh
 
@@ -12,7 +12,7 @@ and wait for the "System Ready" message to fly by...
 
 ## 2. Check user UND balances and permissions
 
-Open a new terminal window, and get into the `babel` Docker container:
+Open a **second** terminal window, and get into the `babel` Docker container:
 
     docker exec -it babel /bin/bash
 
@@ -32,7 +32,7 @@ Let's also see their default permissions (as per the demo config)
 
 ## 3. Make an initial Data Request
 
-We're going to start off by mimicking `app3`, requesting data from `app1`, using the default configuration in a fresh system. So, in a new terminal, run:
+We're going to start off by mimicking `app3`, requesting data from `app1`, using the default configuration in a fresh system. So, in a **third** terminal, run:
 
     docker exec -it haiku-app3 /bin/bash
 
