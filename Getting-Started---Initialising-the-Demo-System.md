@@ -52,7 +52,7 @@ Waiting isn't particularly exciting, but it's _really_ important to wait for the
 
 ### Bringing the system down
 
-At any time, you can bring down the system with `Ctrl-C`
+At any time, you can bring down the system with <kbd>Ctrl</kbd> + <kbd>C</kbd>
 
 ### Subsequent running
 
