@@ -48,7 +48,7 @@ _**Keep watching the console...!**_ Once you see the following message, you'll b
 ==============================================
 ```
 
-Waiting isn't particularly exciting, but it's _really_ important to wait for the system to be fully configured - it's not going to work very well, for example, if the Smart Contracts haven't yet been deployed.
+This should appear around the time **block #100** is produced. Waiting isn't particularly exciting, but it's _really_ important to wait for the system to be fully configured - it's not going to work very well, for example, if the Smart Contracts haven't yet been deployed.
 
 ### Bringing the system down
 
