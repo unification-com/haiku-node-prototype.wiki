@@ -1,6 +1,6 @@
 # Full Demo Example
 
-We are going to demonstrate `app3` consuming data from `app1`, and in the process modify some permissions to show how data access can be controlled by the _user_, thereby restricting access to their data. Additionally, we will be able to see how both the users and the app providing data will receive UNDs from the app requesting the data.
+We are going to demonstrate `app3` requesting and consuming data from `app1`, and in the process modify some permissions to show how data access can be controlled by the _user_, thereby restricting access to their data. Additionally, we will be able to see how both the users and the app providing data will receive UNDs from the app requesting the data.
 
 ## 1. Initialise the system
 
