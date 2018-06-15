@@ -157,11 +157,11 @@ Assuming a user has enough UNDs, they can transfer them to another user using `b
 
     babel transfer [from] [to] [amount] [wallet_password]
 
+`[amount]` can be an integer, or a float (up to 4 decimal places).
+
 For example, `user1` transfers a _whopping_ 1 UND to `user2`
 
     babel transfer user1 user2 1 PW5KZ2g5KuwVw2QhjNGn9aBbiSGsf3uq5HTigWohM6P7H767kw3dx
-
-`[amount]` can be an integer, or a float (up to 4 decimal places).
 
 Sample output:
 
