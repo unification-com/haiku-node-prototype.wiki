@@ -28,7 +28,9 @@ Next, again from the project root (`your/download/dir/haiku-node-prototype`), si
 
     make
 
-The first time `make` is run, depending on your PC specifications, could take anywhere from 5 - 30 minutes, since it needs to configure each container (download, build/compile and install the Haiku Node's dependencies etc. within the containers), so you may want to take this opportunity to make a brew. Each subsequent `make`, however, should only take a few seconds (assuming, of course, that you don't delete/prune the docker containers, in which case: go back to square one... do not pass Go... do not collect £100)
+The first time `make` is run, depending on your PC specifications, could take anywhere from 5 - 30 minutes, since it needs to configure each container (download, build/compile and install the Haiku Node's dependencies etc. within the containers), so you may want to take this opportunity to make a brew. Each subsequent `make`, however, should only take a few seconds (assuming, of course, that you don't delete/prune the docker containers, in which case, it'll take a long time again).
+
+If, for some reason, the `make` command fails the first time, try running it a second time. Sometimes, due to CPU/RAM resources running out, a compiler may exit with a cryptic error. However, since much of what it has already compiled is cached, often running `make` a second time will allow it to resume form whee it failed, and complete successfully.
 
 Once the `make` command has finished, you're ready to bring the composition up (again, from the project root), and begin interacting with it:
 
