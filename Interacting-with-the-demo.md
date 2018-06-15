@@ -19,7 +19,11 @@
 
 The `babel` and `haiku` CLI tools can be used to simulate the behaviour of an end user, and a UApp's Haiku Server respectively.
 
-**It's probably a good idea to open a terminal window for _each_ CLI tool (in addition to the one (hopefully!) already open and running the Docker containers)**
+**It's probably a good idea to open a terminal window for _each_ CLI tool (in addition to the one (hopefully!) already open and running the Docker containers). Don't quit the terminal currently running the Docker Composition from the previous steps!**
+
+If you have't already, bring up the composition. In a terminal, from the root of the project, run:
+
+    ./run_docker.sh
 
 # Babel Command Overview
 
@@ -27,7 +31,7 @@ As an end user, `babel` can be used to view information, such as what data an Ap
 
 ## Running `babel`
 
-For any of the following commands to work, it's necessary to "log in" to the `babel` Docker container. In a second terminal, run:
+For any of the following commands to work, it's necessary to "log in" to the `babel` Docker container. In a **second** terminal, run:
 
     docker exec -it babel /bin/bash
 
@@ -176,7 +180,7 @@ user2 New Balance: 3.0000 UND
 
 The `haiku` CLI tool can be used to simulate the actions a Haiku Server will undertake in order to request data from another App's Haiku Node, decrypt and view the data, and automatically transfer UND rewards to users/Apps when data has been received.
 
-In order to run any of the `haiku` commands, we need to be within one of the Haiku App Docker containers. Open a new terminal, and run:
+In order to run any of the `haiku` commands, we need to be within one of the Haiku App Docker containers. Open a **new** terminal, and run:
 
     docker exec -it haiku-[app_name] /bin/bash
 
