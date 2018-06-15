@@ -28,6 +28,8 @@ We will be using _dot notation_ to refer to specific objects within the JSON, fo
 
 `user_amt` will be referenced in the following documentation as `demo_apps.app1.und_rewards.user_amt`
 
+**Important:** If any configuration values are changes, it will be necessary to [regenerate the static resources](#regenerating-static-resources) (the lookup databases used internally by each `app`'s Haiku Node).
+
 ### Changing UND balances and rewards
 
 It's possible to change the starting balance for the demo `apps`, and the rewards they will pay to `users` and other `apps`:
