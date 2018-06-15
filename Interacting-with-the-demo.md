@@ -38,7 +38,7 @@ For any of the following commands to work, it's necessary to "log in" to the `ba
 Once inside the container, we can run any of the following commands:
 
 ## Viewing data sources
-It is possible to view the data sources, and associated meta data schema templates for an app by running the `sources` command:
+It is possible to view the data sources, and associated meta data schema templates for an `app` by running the `sources` command:
 
     babel sources [app_account]
 
