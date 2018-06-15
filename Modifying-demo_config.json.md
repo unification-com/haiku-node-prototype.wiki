@@ -2,7 +2,7 @@
 
 ## Contents
 
-1. [Modifying `demo_config.json`](#Modifying-demo_config.json)
+1. [Modifying `demo_config.json`](#modifying-demo_configjson)
 2. [Changing UND balances and rewards](#changing-und-balances-and-rewards)
 3. [Modifying DB Template Schemas](#modifying-db-template-schemas)
 4. [Modifying default user permissions](#modifying-default-user-permissions)
