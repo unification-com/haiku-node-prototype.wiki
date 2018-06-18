@@ -56,7 +56,7 @@ running:
 
 again, should show that they have balances of 6.0000, 4.000 and 0.000 respectively, since `app3` has generously paid `user1` and `user2` 2 UNDs each for their data.
 
-## 5. Modify some permissions
+## 5. Modify some `user` permissions
 
 Let's now simulate `user3` granting access for `app3` to access their data in `app1`, while `user1` has decided to shut off their data-tap, and revoke access.
 
@@ -98,7 +98,9 @@ We can see that all three `apps` are currently valid. Next, let's invalidate `ap
 
     mother invalidate app3 PW5JN14rVAQ4oL19PREuJbDjbde6QfrRmWCXsoBq8866KdxvWYJSH
 
-We should get a message stating the invalidation process was successful. This means that the invalidation has been written to the MOTHER Smart Contract, and all `apps` in the Unification ecosystem know not to provide data to `app3`.
+We should get a message stating the invalidation process was successful. This means that the invalidation has been written to the MOTHER Smart Contract, and all `apps` in the Unification ecosystem know not to provide data to `app3`. We can see this by running:
+
+    mother invalidapps
 
 ## 8. Attempt to Request data, using `app3`
 
@@ -110,7 +112,7 @@ We should now get an error message stating that `app3` is invalid according to M
 
 ## 9. Re-validate `app3`
 
-Perhaps `app3` have mended their ways, and Unification decide to allow it to contribute to the ecosystem once again. WE can simulate this, once again from the `babel` Docker container:
+Perhaps `app3` have mended their ways, and Unification decide to allow it to contribute to the ecosystem once again. We can simulate this, once again from the `babel` Docker container:
 
     mother validate app3 PW5JN14rVAQ4oL19PREuJbDjbde6QfrRmWCXsoBq8866KdxvWYJSH
 
@@ -122,7 +124,7 @@ We can then go back to the `haiku-app3` Docker container and rerun the data requ
 
 ## 10. Invalidate `app1`
 
-Validation works both ways: an `app` **providing** data must also be valid according to MOTHER, and therefore the Haiku Node will also check whether or not an `app` it is requesting data from is valid, before requesting the data. LEt's not invalidate `app1` - back in the `babel` Docker container, run:
+Validation works both ways: an `app` **providing** data must also be valid according to MOTHER, and therefore the Haiku Node will also check whether or not an `app` it is requesting data from is valid, before requesting the data. Let's invalidate `app1` - back in the `babel` Docker container, run:
 
     mother invalidate app1 PW5JN14rVAQ4oL19PREuJbDjbde6QfrRmWCXsoBq8866KdxvWYJSH
 
@@ -130,4 +132,6 @@ Then, in the `haiku-app3` Docker container, we can rerun the data request to `ap
 
     haiku fetch app1 app1-data2.dat
 
-The Haiku Node should reject the request before sending it to `app1`, since `app1` is no longer valid according to MOTHER, and can therefore no longer provide data.
+The Haiku Node should reject the request before sending it to `app1`, since `app1` is no longer valid according to MOTHER, and can therefore no longer provide data. The process can be reversed again, using
+
+    mother validate app1 PW5JN14rVAQ4oL19PREuJbDjbde6QfrRmWCXsoBq8866KdxvWYJSH
