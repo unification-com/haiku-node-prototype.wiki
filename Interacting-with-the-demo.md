@@ -2,7 +2,7 @@
 
 # Contents
 
-1. [The Babel and Haiku CLI Tools](#The-Babel-and-Haiku-CLI-Tools)
+1. [The Babel, Haiku and MOTHER CLI Tools](#the-babel-haiku-and-mother-cli-tools)
 2. [Babel CLI Tool Overview](#babel-cli-tool-overview)
     1. [Running `babel`](#running-babel)
     2. [Viewing data sources](#viewing-data-sources)
@@ -13,11 +13,15 @@
 3. [Haiku CLI Tool Overview](#haiku-cli-tool-overview)
     1. [Requesting data](#requesting-data)
     2. [Decrypting and Viewing Data](#decrypting-and-viewing-data)
-4. [Full Demo Example](#full-demo-example)
+4. [MOTHER CLI Tool Overview](#mother-cli-tool-overview)
+    1. [List valid apps according to MOTHER](#list-valid-apps-according-to-mother)
+    2. [List invalid apps according to MOTHER](#list-invalid-apps-according-to-mother)
+    3. [Invalidate an app](#invalidate-an-app)
+    4. [Validate an app](#validate-an-app)
 
-# The Babel and Haiku CLI Tools
+# The Babel, Haiku and MOTHER CLI Tools
 
-The `babel` and `haiku` CLI tools can be used to simulate the behaviour of an end user, and an `app`'s Haiku Server respectively.
+The `babel`, `haiku` and `mother` CLI tools can be used to simulate the behaviour of an end user, and an `app`'s Haiku Server, and Unification respectively.
 
 **It's probably a good idea to open a terminal window for _each_ CLI tool (in addition to the one (hopefully!) already open and running the Docker containers). Don't quit the terminal currently running the Docker Composition from the previous steps!**
 
@@ -257,5 +261,74 @@ Sample output:
 ...
 </rows?</data>
 ```
+
+# MOTHER CLI Tool Overview
+
+The `mother` CLI tool can be used to simulate Unification validating and invalidating `apps`, and can be used to get the current status of `apps`. For brevity, this CLI tool can be run within the `babel` Docker container:
+
+    docker exec -it babel /bin/bash
+
+## List valid apps according to MOTHER
+
+We can quickly query the MOTHER Smart Contract to get a list of **valid** apps within the Unification ecosystem, and their associated metadata:
+
+    mother validapps
+
+Sample output
+
+```
+Valid apps according to MOTHER:
+app2
+Schema Version: app2.db1:1
+Contract Hash: fa10e15d2bbfe93ed25b8660f821e59fe86d264e48d639db90d2cd27cd243235
+RPC Server: http://haiku-app2:8050
+is valid: true
+app3
+Schema Version: app3.db1:1
+Contract Hash: fa10e15d2bbfe93ed25b8660f821e59fe86d264e48d639db90d2cd27cd243235
+RPC Server: http://haiku-app3:8050
+is valid: true
+```
+
+## List Invalid apps according to MOTHER
+
+Similarly, we can also quickly query the MOTHER Smart Contract to get a list of **invalid** apps within the Unification ecosystem, and their associated metadata:
+
+    mother invalidapps
+
+Sample output:
+
+```
+Invalid apps according to MOTHER:
+app1
+Schema Version: app1.db1:1
+Contract Hash: fa10e15d2bbfe93ed25b8660f821e59fe86d264e48d639db90d2cd27cd243235
+RPC Server: http://haiku-app1:8050
+is valid: false
+```
+
+## Invalidate an app
+
+We can simulate Unification invalidating an app in the ecosystem, thereby preventing the app from both providing and requesting any data:
+
+    mother invalidate [app_name] [mother_wallet_password]
+
+For example:
+
+    mother invalidate app3 PW5JN14rVAQ4oL19PREuJbDjbde6QfrRmWCXsoBq8866KdxvWYJSH
+
+will invalidate `app3` in the ecosystem. It will no longer be able to provide data to, or request data from other `apps` in the ecosystem.
+
+## Validate an app
+
+We can also simulate Unification validating an existing app (which was previously invalidated)
+
+    mother validate [app_name] [mother_wallet_password]
+
+for example
+
+    mother validate app3 PW5JN14rVAQ4oL19PREuJbDjbde6QfrRmWCXsoBq8866KdxvWYJSH
+
+Will re-validate `app3`, therefore allowing it to both provide, and request data from other `apps`
 
 Now we know how to interact with the system, **on to a [[Full Demo Scenario]]**
