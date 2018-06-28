@@ -7,7 +7,7 @@
 
 The first thing you'll need to do is to clone the Haiku Node Prototype repository, so `mkdir` and `cd` into a suitable directory, then run:
 
-    git clone https://github.com/unification-com/haiku-node-prototype
+    git clone https://github.com/unification-com/haiku-node-prototype --recurse-submodules
 
 then:
 
