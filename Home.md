@@ -16,11 +16,12 @@ Welcome to the Haiku Node Prototype Wiki. Here, you'll find some details on how 
 
 Clone the repo:
 
-    git clone https://github.com/unification-com/haiku-node-prototype
+    git clone https://github.com/unification-com/haiku-node-prototype --recurse-submodules
 
 Install Docker, Docker Compose, and bring up the system:
 
     cd haiku-node-prototype
+    
     make
     export HAIKU_ROOT=$(pwd)
     docker-compose --file Docker/docker-compose.yml up
