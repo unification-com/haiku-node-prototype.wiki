@@ -82,7 +82,7 @@ followed by
 
 (note we're saving data to `data2` this time)
 
-We can see this time, that data for `user1` is no longer included, but data for `user3` is. Also, `user3` should now have a UND balance of 2.000.
+We can see this time, that data for `user1` is no longer included, but data for `user3` is. Also, `user3` should now have a UND balance of 2.000. The balances for `user1`, `user2` and `user3` should now be 6.000, 6.000 and 2.000 respectively.
 
 ## 7. Invalidate `app3`
 
