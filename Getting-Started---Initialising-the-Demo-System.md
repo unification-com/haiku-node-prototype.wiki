@@ -6,10 +6,10 @@ First things first: Open a terminal! (We recommend [Terminator](https://gnometer
 
 ## Docker Containers Overview
 
-The Haiku Node Prototype spawns several Docker containers to simulate different UApp servers within the Unification ecosystem, along with an EOS blockchain (within a nodeos container), keosd container and so on. The following Docker containers are created:
+The Haiku Node Prototype spawns several Docker containers to simulate different UApp servers within the Unification ecosystem, along with a self-contained blockchain. The following Docker containers are created:
 
 1. db: A single container to house each demo app's source database
-2. nodeosd: the EOS Blockchain
+2. nodeosd: the Blockchain
 3. keosd: contains/controls the users' and apps' wallets
 4. haiku-appN: x3, for each of the three demo UApps
     1. haiku-app1: UApp1 - a Fitness app and data producer
@@ -36,7 +36,7 @@ Once the `make` command has finished, you're ready to bring the composition up (
 
     docker-compose --file Docker/docker-compose.yml up
 
-This will take around 60 seconds or so (or somewhere around the 100th block). It will initialise the demo system, spawn the Docker containers, populate the databases, generate the necessary EOS accounts, wallets, UND Token, deploy the Smart Contracts, copy demo files, et cetera, et cetera, and so on and so forth... and finally run some unit tests to ensure it's all copied over, and configured correctly.
+This will take around 60 seconds or so (or somewhere around the 100th block). It will initialise the demo system, spawn the Docker containers, populate the databases, generate the necessary blockchain accounts, wallets, UND Tokens, deploy the Smart Contracts, copy demo files, et cetera, et cetera, and so on and so forth... and finally run some unit tests to ensure it's all copied over, and configured correctly.
 
 _**Keep watching the console...!**_ Once you see the following message, you'll be able to interact with the demo:
 
@@ -52,7 +52,7 @@ _**Keep watching the console...!**_ Once you see the following message, you'll b
 
 This should appear around the time **block #100** is produced. Waiting isn't particularly exciting, but it's _really_ important to wait for the system to be fully configured - it's not going to work very well, for example, if the Smart Contracts haven't yet been deployed.
 
-Hopefully, you should see continuously scrolling messages after the `HAIKU NODE PROTOTYPE INITIALISED AND READY` message. This just means that the `nodeosd` container, which is running the self-contained EOS blockchain, is successfully producing new blocks (every 500ms).
+Hopefully, you should see continuously scrolling messages after the `HAIKU NODE PROTOTYPE INITIALISED AND READY` message. This just means that the `nodeosd` container, which is running the self-contained blockchain, is successfully producing new blocks (every 500ms).
 
 ### Bringing the system down
 
