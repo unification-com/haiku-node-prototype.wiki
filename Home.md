@@ -2,7 +2,7 @@
 ## Introduction
 Welcome to the Haiku Node Prototype Wiki. Here, you'll find some details on how to download and play with the Prototype.
 
-**Please note:** This is a Prototype/Proof of Concept, and is not the final, C++ production code. The prototype has been written in Python to enable the rapid development and testing of new features and concepts, and to refine the Unification Haiku Node specification. The EOS Smart Contracts implemented by the prototype have, however, been written in C++.
+**Please note:** This is a Prototype/Proof of Concept, and is not the final, C++ production code. The prototype has been written in Python to enable the rapid development and testing of new features and concepts, and to refine the Unification Haiku Node specification.
 
 ## Wiki Contents
 
