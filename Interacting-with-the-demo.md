@@ -46,7 +46,7 @@ It is possible to view the data sources, and associated meta data schema templat
 
     babel sources [app_account]
 
-Where `[app_account]` is the EOS account name of the `app`'s Unification Smart Contract
+Where `[app_account]` is the blockchain account name of the `app`'s Unification Smart Contract
 
 for example:
 
@@ -73,7 +73,7 @@ There are currently three users in the demo environment, imaginatively called `u
 
     babel permissions [user_account]
 
-Where `[user_account]` is the EOS account name for the user (for example, `user1`). This will return a list of permissions the user has applied to all apps in the demo environment, for example:
+Where `[user_account]` is the blockchain account name for the user (for example, `user1`). This will return a list of permissions the user has applied to all apps in the demo environment, for example:
 
     babel permissions user1
 
@@ -97,7 +97,7 @@ The `balance` command can be used to simulate a user viewing their UND Token bal
 
     babel balance [user_account] [wallet_password]
 
-Where `[user_account]` is the EOS account name for the user (for example, `user1`), and `[wallet_password]` is the, well, Wallet Password. Here's a list of wallet passwords configured for the demo environment:
+Where `[user_account]` is the blockchain account name for the user (for example, `user1`), and `[wallet_password]` is the, well, Wallet Password. Here's a list of wallet passwords configured for the demo environment:
 
     user1: PW5KZ2g5KuwVw2QhjNGn9aBbiSGsf3uq5HTigWohM6P7H767kw3dx
     user2: PW5JRx3hihCz33R9Tm9uTQGPJj7UFA54nUjcgGkq3PYBy5iQXTsCG
@@ -219,7 +219,7 @@ App app3 is requesting data from app2 for user1
 Data written to /tmp/app2-request-app2-user1-data1.dat
 ```
 
-_In addition to checking user permissions, the Haiku Node will also call MOTHER (the Unification controlled "central" Smart Contract, deployed on the `unif.mother` EOS account in the demo) to see if the requesting app is both valid (according to Unification), and their Smart Contract code hash is valid. Any invalid apps, or apps whose deployed Smart Contract code hash does not match that held in Mother automatically have their data requests rejected, before any user permission query even takes place_
+_In addition to checking user permissions, the Haiku Node will also call MOTHER (the Unification controlled "central" Smart Contract, deployed on the `unif.mother` blockchain account in the demo) to see if the requesting app is both valid (according to Unification), and their Smart Contract code hash is valid. Any invalid apps, or apps whose deployed Smart Contract code hash does not match that held in Mother automatically have their data requests rejected, before any user permission query even takes place_
 
 **Fetching all available data**
 
