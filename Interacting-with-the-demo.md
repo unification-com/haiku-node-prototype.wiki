@@ -44,13 +44,13 @@ Once inside the container, we can run any of the following commands:
 ## Viewing data sources
 It is possible to view the data sources, and associated meta data schema templates for an `app` by running the `sources` command:
 
-    babel sources [app_account]
+    babel schemas [app_account]
 
 Where `[app_account]` is the blockchain account name of the `app`'s Unification Smart Contract
 
 for example:
 
-    babel sources app1
+    babel schemas app1
 
 will return information about the data `app1` is making available in the Unification ecosystem (from its own sources), in addition to any data it may be requesting from other `apps` in the Unificaiton ecosystem. In this case, `app1` is using its own database, and has specified it is requesting data from `app2` and `app3`.
 
