@@ -18,7 +18,7 @@ Clone the repo:
 
     git clone https://github.com/unification-com/haiku-node-prototype --recurse-submodules
 
-Install Docker, Docker Compose, and bring up the system:
+Install Docker (8GB RAM recommended), Docker Compose, and bring up the system:
 
     cd haiku-node-prototype
     
