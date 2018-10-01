@@ -17,7 +17,7 @@ then:
 
 Docker and Docker Compose are required to fully interact with the Haiku Node Prototype. On OSX and Linux, both are available from Docker CE. This
 software has been tested against `Docker 18.03.1-ce` and
-`Docker Compose 1.21.1`.
+`Docker Compose 1.21.1`. Avoid any compilation issues by allocating 8GB of RAM to the Docker process.
 
 ### Installing Docker on Ubuntu based systems
 
