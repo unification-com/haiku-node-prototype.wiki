@@ -5,14 +5,16 @@
 1. [The Babel, Haiku and MOTHER CLI Tools](#the-babel-haiku-and-mother-cli-tools)
 2. [Babel CLI Tool Overview](#babel-cli-tool-overview)
     1. [Running `babel`](#running-babel)
-    2. [Viewing data sources](#viewing-data-sources)
+    2. [Viewing Metadata Schemas](#viewing-metadata-schemas)
     3. [Viewing permissions](#viewing-permissions)
     4. [Viewing UND Balance](#viewing-und-Balance)
     5. [Changing Uapp access permissions](#changing-uapp-access-permissions)
-    6. [Transferring UNDs](#transferring-unds)
+    6. [Proving permissions and change requests](#proving-permissions-and-change-requests)
+    7. [Transferring UNDs](#transferring-unds)
 3. [Haiku CLI Tool Overview](#haiku-cli-tool-overview)
-    1. [Requesting data](#requesting-data)
-    2. [Decrypting and Viewing Data](#decrypting-and-viewing-data)
+    1. [Processing Permission Change requests](#processing-permission-change-requests)
+    2. [Requesting data](#requesting-data)
+    3. [Decrypting and Viewing Data](#decrypting-and-viewing-data)
 4. [MOTHER CLI Tool Overview](#mother-cli-tool-overview)
     1. [List valid apps according to MOTHER](#list-valid-apps-according-to-mother)
     2. [List invalid apps according to MOTHER](#list-invalid-apps-according-to-mother)
@@ -41,29 +43,62 @@ For any of the following commands to work, it's necessary to "log in" to the `ba
 
 Once inside the container, we can run any of the following commands:
 
-## Viewing data sources
-It is possible to view the data sources, and associated meta data schema templates for an `app` by running the `sources` command:
+## Viewing metadata schemas
+It is possible to view the metadata schema templates for the data an `app` is publishing by running the `schemas` command:
 
     babel schemas [app_account]
 
-Where `[app_account]` is the blockchain account name of the `app`'s Unification Smart Contract
+Where `[app_account]` is the blockchain account name of the `app`'s UApp Smart Contract
 
 for example:
 
     babel schemas app1
 
-will return information about the data `app1` is making available in the Unification ecosystem (from its own sources), in addition to any data it may be requesting from other `apps` in the Unificaiton ecosystem. In this case, `app1` is using its own database, and has specified it is requesting data from `app2` and `app3`.
+will return information about the data `app1` is making available in the Unification ecosystem (from its own sources). In this case, `app1` is publishing some data from its fitness database.
 
 Sample output:
 
 ```
-A database source from app1.db1
-The schema for app1.db1 is <schema-template><fields><field><name>account_name</name><type>varchar</type><is-null>false</is-null><table>unification_lookup</table></field><field><name>Heartrate</name><type>int</type><is-null>true</is-null><table>data_1</table></field><field><name>GeoLocation</name><type>int</type><is-null>true</is-null><table>data_1</table></field><field><name>TimeStamp</name><type>int</type><is-null>true</is-null><table>data_1</table></field><field><name>Pulse</name><type>int</type><is-null>true</is-null><table>data_1</table></field></fields></schema-template>
-A contract source from app2
-A contract source from app3
+app1 has the following Schemas:
+
+Schema ID 0:
+{
+  "fields": [
+    {
+      "name": "account_name",
+      "type": "varchar",
+      "is-null": "false",
+      "table": "unification_lookup"
+    },
+    {
+      "name": "Heartrate",
+      "type": "int",
+      "is-null": "true",
+      "table": "data_1"
+    },
+    {
+      "name": "GeoLocation",
+      "type": "int",
+      "is-null": "true",
+      "table": "data_1"
+    },
+    {
+      "name": "TimeStamp",
+      "type": "int",
+      "is-null": "true",
+      "table": "data_1"
+    },
+    {
+      "name": "Pulse",
+      "type": "int",
+      "is-null": "true",
+      "table": "data_1"
+    }
+  ]
+}
 ```
 
-All of this information is being held in the `app`'s Unification Smart Contract - `babel` is querying the Smart Contract. The information is therefore transparent, and a user can see what **_kind_** of data (if any) an app is making available to the Unification ecosystem. For example, `app1` is making Heart rate, Pulse, Geo-location and an associated Timestamp available. 
+All of this information is being held in the `app`'s Uapp Smart Contract - `babel` is querying the Smart Contract. The information is therefore transparent, and a user can see what **_kind_** of data (if any) an app is making available to the Unification ecosystem. For example, `app1` is making Heart rate, Pulse, Geo-location and an associated Timestamp available.
 
 **IMPORTANT: THIS IS NOT THE ACTUAL DATA - IT IS ONLY METADATA, DESCRIBING WHAT TYPE OF DATA CAN BE REQUESTED. _REAL DATA IS NOT STORED ON THE BLOCKCHAIN!_**
 
@@ -82,13 +117,32 @@ simulates `user1` viewing their permissions in the ecosystem.
 Sample output:
 
 ```
-user1 Permissions overview:
-app1 GRANTED to read from app2
-app1 GRANTED to read from app3
-app2 GRANTED to read from app1
-app2 GRANTED to read from app3
-app3 GRANTED to read from app1
-app3 NOT GRANTED to read from app2
+Provider: app1
+  Consumer: app2
+    Schema ID: 0
+      Granted: True
+      Fields: Heartrate,GeoLocation,TimeStamp,Pulse
+  Consumer: app3
+    Schema ID: 0
+      Granted: True
+      Fields: Heartrate,GeoLocation,TimeStamp,Pulse
+Provider: app2
+  Consumer: app1
+    Schema ID: 0
+      Granted: True
+      Fields: DataBlob,BlobSize
+  Consumer: app3
+    Schema ID: 0
+      Granted: True
+      Fields: DataBlob,BlobSize
+Provider: app3
+  Consumer: app1
+    Schema ID: 0
+      Granted: True
+      Fields: Image
+  Consumer: app2
+    Schema ID: 0
+      Granted: False
 ```
 
 ## Viewing UND Balance
@@ -117,43 +171,97 @@ user2 Balance: 2.0000 UND
 
 ## Changing UApp access permissions
 
-We can simulate users within the ecosystem granting and revoking access to their data held within `apps`. Granting and Revoking permission data is held within the providing App's Smart Contract, and the Haiku Node checks its permissions table with every data request.
+We can simulate users within the ecosystem granting and revoking access to their data held within `apps`. Granting and Revoking permission data is stored in a JSON object in IPFS, and the hash along with a Merkle Root hash is stored within the Data Provider App's Smart Contract. The Haiku Node software checks its own permissions lookup with every data request, and both historical and current state of permissions can be queried, traced and proven at any time.
+
+An End User has fine-grained contol over their permissions, meaning that they can grant and revoke access to each individual field specified in a Data Provider's metadata schema.
+
+Permissions can be contolled using either the `modify_permissions_direct` command, or the interactive `modify_permissions` command. Both commands generate a permission change request, in the form of a JSON Web Token, which is sent to the Data Provider. The Data Provider's Haiku Node verifies the JWT, validates the fields in the change request payload, and if everything is valid, queues the change request, ready to processes the queue in batches.
 
 **Grant Access**
 
-The `grant` command can be used to simulate a user granting access for an App to access their data in another `app`:
+The `modify_permissions_direct` command can be used to simulate a user granting access for a Data Consumer `app` to access their data in a Data Provider `app`:
 
-     babel grant [providing_app] [requesting_app] [user_account] [wallet_password]
+     babel modify_permissions_direct [user_account] [wallet_password] [provider_account] [consumer_Account] [schema_id] [-f field_list]
+
+Note: the `schema_id` can be found via the `babel schemas [provider_account]` command
 
 For example, `user1` now wishes to grant `app3` access to their data held in `app2`:
 
-     babel grant app2 app3 user1 PW5JRx3hihCz33R9Tm9uTQGPJj7UFA54nUjcgGkq3PYBy5iQXTsCG
+     babel modify_permissions_direct user1 PW5KZ2g5KuwVw2QhjNGn9aBbiSGsf3uq5HTigWohM6P7H767kw3dx app2 app3 0 -f DataBlob,BlobSize
 
 Sample output:
 
 ```
-user1 is granting app3 access to their data held in app2:
-Grant succeeded
+user1 is Requesting permission change: Granting access to app3 in Provider app2 for fields DataBlob,BlobSizein Schema 0
+
+Success. Process ID 2 Queued by app2
+Request ID: 1
+Check status, run:
+babel check_change_request user1 1
 ```
 
-This permission change has now been written to `app2`'s Smart Contract.
+This permission change request has been sent to `app2`'s Haiku Node for processing. The change request information is also saved in a local BABEL database, so that we can use the `babel check_change_request` command to prove that the change request has been processed by `app2` and is being honoured.
 
 **Revoke Access**
 
-Similarly, the `revoke` command can be used to simulate a user revoking access to their data:
+Similarly, the `modify_permissions_direct` command can be used to simulate a user revoking access to their data. To revoke access, we just need to omit the `-f` option, and not pass any `fields` data:
 
-    babel revoke [providing_app] [requesting_app] [user_account] [wallet_password]
+    babel modify_permissions_direct [user_account] [wallet_password] [provider_account] [consumer_account] [schema_id]
 
-For example, `user2` wishes to revoke access for `app3` to their data held in `app1`:
+For example, `user1` wishes to revoke access for `app3` to their data held in `app1`:
 
-     babel revoke app1 app3 user2 PW5JRx3hihCz33R9Tm9uTQGPJj7UFA54nUjcgGkq3PYBy5iQXTsCG
+     babel modify_permissions_direct user1 PW5KZ2g5KuwVw2QhjNGn9aBbiSGsf3uq5HTigWohM6P7H767kw3dx app1 app3 0
 
 Sample output:
 
 ```
-user2 is revoking access from app3 to their data in held app1:
-Revoke succeeded
+user1 is Requesting permission change: Revoking access to app3 in Provider app1 for Schema 0
+Success. Process ID 7 Queued by app1
+Request ID: 2
+Check status, run:
+babel check_change_request user1 2
 ```
+
+**Interative Changes**
+
+Permission change requests can be initiated interactively using the `modify_permissions` command:
+
+    babel modify_permissions [user_account] [wallet_password] [provider_account] [consumer_account]
+
+This allows Schema IDs to be selected, and field level permissions to be toggled before automatically compiling and sending the request.
+
+## Proving permissions and change requests
+
+Both the historical and current state of an End User's permissions are recorded on the blockchain, and as such, we can prove whether or not a Data Provider has processed and is honouring an End User's change request, usig the `babel check_change_request` command:
+
+    babel check_change_request [user_account] [request_id]
+
+Where the `[request_id]` is the ID of the change request stored locally within BABEL. For example, the check whether or not `app2` has processed the Grant Access command fomr above, we can run:
+
+    babel check_change_request user1 1
+
+Depending on whether or not the batch queue has been processed, we may see either:
+
+    Verifying granting access to fields DataBlob,BlobSize in Schema 0 was processed by Provider app2 for Consumer app3...
+    Permission change request ID 7 has not been processed yet
+
+which indicates that `app2` hasn't yet processed the request queue. If the request has been processed, and the permissions are being honoured, the output should be:
+
+    Verifying granting access to fields DataBlob,BlobSize in Schema 0 was processed by Provider app2 for Consumer app3...
+    Request processed in blockchain Tx ID 5826292ff749a06aec943d58b706c44487c48efa0578994a2dadde35cbf9e91d. Checking:
+    IPFS Hash on blockchain at time of change request: QmUMpsJWRcUL1iDbaWU9bTbBbeAdqKPEGXQyNZ8miaV4YW
+    Merkle Root on blockchain at time of change request: 12d729e58d588b0cd361b6be7be89584cf1a5f3bca379c2b89c82dfbd9fde6c7
+    Requesting proof chain from app2
+    Tx proof verified: True
+    Verifying granting access to fields DataBlob,BlobSize in Schema 0 is currently honoured by Provider app2 for Consumer app3...
+    Current IPFS Hash on blockchain: QmUMpsJWRcUL1iDbaWU9bTbBbeAdqKPEGXQyNZ8miaV4YW
+    Current Merkle Root on blockchain: 12d729e58d588b0cd361b6be7be89584cf1a5f3bca379c2b89c82dfbd9fde6c7
+    Requesting proof chain from app2
+    Current proof verified: True
+
+The command queries `app2`'s Haiku Node to see if it has processed the request. If it has, the Node responds with the blockchain transaction ID in which the permission state was modified. BABEL then discovers the IPFS Hash and Merkle Root that was written in this transaction, and sends a second request to the Haiku Node for the Merkle tree proof chain. BABEL then receates the Merkle leaf locally, and verifies it is part of he tree using the root hash obtained from the blockchain, and the proof chain obtained form `app2`'s Haiku Node. If the request was processed and honoured, the output for this stage should be `Tx proof verified: True`.
+
+The process is then repeated for the _current state_ (i.e. the IPFS Hash and Merkle Root currently stored within `app2`'s UApp smart contract), to check that `app2` is _currently_ honouring the premission state. If so, we should see the output `Current proof verified: True`
 
 ## Transferring UNDs
 
@@ -194,6 +302,16 @@ Where `[app_name]` is `app1`, `app2` or `app3`, depending on which app is making
 
 will place us in `app3`'s Haiku Docker container (which is emulating a real App server somewhere)
 
+## Processing Permission Change requests
+
+When an End User grants or revokes access to data, the request is received by the Haiku Node and is queued. The `process_batch` command can be used to simulate a Haiku Node processing the queue of change requests initialised by End Users.
+
+    haiku process_batch
+
+This process would normally be run via `cron` or a similar scheduling tool.
+
+When run, the permission requests queue will be processed. Each change request is verified and the new permissions written to the blockchain.
+
 ## Requesting data
 
 Requesting data is one of the fundamental aspects of the system. The `haiku` CLI tool can be used to simulate an `app` requesting data. Obviously, in the production version, the process of acquiring and validating data will be fully automated once the Haiku Node Server Software is installed and configured, and us running. However, for the prototype/demo, we need to run this process manually.
@@ -215,8 +333,14 @@ will request data about `user1` from `app2`. If `user1` has granted permission f
 Sample output:
 
 ```
-App app3 is requesting data from app2 for user1
-Data written to /tmp/app2-request-app2-user1-data1.dat
+App app3 is requesting data from https://haiku-app2:8050 for user1
+Data computationally valid
+users_to_pay
+['user1']
+Pay 1 users
+pay user1
+Data written to: /tmp/app2-request-app2-user1-data1.dat
+View using: haiku view app2 app2-user1-data1.dat
 ```
 
 _In addition to checking user permissions, the Haiku Node will also call MOTHER (the Unification controlled "central" Smart Contract, deployed on the `unif.mother` blockchain account in the demo) to see if the requesting app is both valid (according to Unification), and their Smart Contract code hash is valid. Any invalid apps, or apps whose deployed Smart Contract code hash does not match that held in Mother automatically have their data requests rejected, before any user permission query even takes place_
@@ -234,9 +358,19 @@ for example
 Sample output:
 
 ```
-App app3 is requesting data from app2 for all users
-Data written to /tmp/app2-request-app2-data1.dat
+App app3 is requesting data from https://haiku-app2:8050 for all users
+Data computationally valid
+users_to_pay
+['user1', 'user2', 'user3']
+Pay 3 users
+pay user1
+pay user2
+pay user3
+Data written to: /tmp/app2-request-app2-data1.dat
+View using: haiku view app2 app2-data1.dat
 ```
+
+If an End User has completely revoked access to their data (i.e. no permission on any fields), then they will **_not_** be included in the data export at all.
 
 **Note:** An `app` can't request data from itself - the request will always fail.
 
@@ -257,10 +391,11 @@ will decrypt and output the data we requested in the previous `fetch` command ex
 Sample output:
 
 ```
-<data><from>app1</from><timestamp>1528983521</timestamp><unification_users><unification_user>user1</unification_user></unification_users><rows><row><field><field_name>account_name</field_name><value>user1</value><type>str</type></field><field><field_name>Heartrate</field_name><value>223</value><type>int</type></field><field><field_name>GeoLocation</field_name><value>224344</value><type>int</type></field><field><field_name>b'TimeStamp'</field_name><value>2018-06-14 13:37:23</value><type>datetime</type></field><field><field_name>Pulse</field_name><value>12</value><type>int</type></field></row>
-...
-</rows?</data>
+App app3 is reading ingested data from app2
+{'data': [{'DataBlob': '4D2AFF4D2AFF4D2AFF4D2AFF', 'BlobSize': 40, 'account_name': 'user1'}, {'DataBlob': '4D2AFF4DFF4D2AFF', 'BlobSize': 50, 'account_name': 'user1'}, {'DataBlob': '4D2AFF4D2AFF4D2AFF4D2AFFBDC2F21', 'BlobSize': 89, 'account_name': 'user1'}, {'DataBlob': '2AFF2AFF2AFF4D2AFF4D2AFF4D2AFF4D2AFF', 'BlobSize': 101, 'account_name': 'user1'}], 'schema': {'fields': [{'name': 'account_name', 'type': 'varchar', 'is-null': 'false', 'table': 'BlobData'}, {'name': 'DataBlob', 'type': 'binarydata', 'is-null': 'true', 'table': 'BlobData'}, {'name': 'BlobSize', 'type': 'int', 'is-null': 'true', 'table': 'BlobData'}]}, 'unification_users': ['user1']}
 ```
+
+If an End User has completely revoked access to their data, then there will be no data included for that user. If they have granted access to some fields, and revoked access to others, then the revoked fields will contain `null` values.
 
 # MOTHER CLI Tool Overview
 
@@ -278,16 +413,19 @@ Sample output
 
 ```
 Valid apps according to MOTHER:
+app1
+Contract Hash: d151d05c06cb93f1a56e75c3a177e009f1df8f758c6e28739a95382737ca6bdf
+RPC Server: http://haiku-app1:8050
+is valid: true
 app2
-Schema Version: app2.db1:1
-Contract Hash: fa10e15d2bbfe93ed25b8660f821e59fe86d264e48d639db90d2cd27cd243235
+Contract Hash: d151d05c06cb93f1a56e75c3a177e009f1df8f758c6e28739a95382737ca6bdf
 RPC Server: http://haiku-app2:8050
 is valid: true
 app3
-Schema Version: app3.db1:1
-Contract Hash: fa10e15d2bbfe93ed25b8660f821e59fe86d264e48d639db90d2cd27cd243235
+Contract Hash: d151d05c06cb93f1a56e75c3a177e009f1df8f758c6e28739a95382737ca6bdf
 RPC Server: http://haiku-app3:8050
 is valid: true
+
 ```
 
 ## List Invalid apps according to MOTHER
@@ -300,10 +438,9 @@ Sample output:
 
 ```
 Invalid apps according to MOTHER:
-app1
-Schema Version: app1.db1:1
-Contract Hash: fa10e15d2bbfe93ed25b8660f821e59fe86d264e48d639db90d2cd27cd243235
-RPC Server: http://haiku-app1:8050
+app3
+Contract Hash: d151d05c06cb93f1a56e75c3a177e009f1df8f758c6e28739a95382737ca6bdf
+RPC Server: http://haiku-app3:8050
 is valid: false
 ```
 
