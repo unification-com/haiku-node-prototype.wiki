@@ -8,14 +8,14 @@ First things first: Open a terminal! (We recommend [Terminator](https://gnometer
 
 The Haiku Node Prototype spawns several Docker containers to simulate different UApp servers within the Unification ecosystem, along with a self-contained blockchain. The following Docker containers are created:
 
-1. db: A single container to house each demo app's source database
+1. ipfs: A single container to house the IPFS Node
 2. nodeosd: the Blockchain
 3. keosd: contains/controls the users' and apps' wallets
 4. haiku-appN: x3, for each of the three demo UApps
     1. haiku-app1: UApp1 - a Fitness app and data producer
     2. haiku-app2: UApp2 - an Imaging app and data producer
     3. haiku-app3: UApp3 - A data consumer app, requesting data from #1 and #2
-5. babel: a container which simulates a user and their BABEL Wallet
+5. babel: a container which simulates a user and their BABEL Wallet App (in addition to the Mother app)
 6. systemtest: used to initialise and test the composition, populate the environment with demo data etc.
 
 ### Build and bring up the Docker Composition
@@ -36,7 +36,7 @@ Once the `make` command has finished, you're ready to bring the composition up (
 
     docker-compose --file Docker/docker-compose.yml up
 
-This will take around 60 seconds or so (or somewhere around the 100th block). It will initialise the demo system, spawn the Docker containers, populate the databases, generate the necessary blockchain accounts, wallets, UND Tokens, deploy the Smart Contracts, copy demo files, et cetera, et cetera, and so on and so forth... and finally run some unit tests to ensure it's all copied over, and configured correctly.
+This will take around 90 seconds or so (or somewhere around the **150th** block). It will initialise the demo system, spawn the Docker containers, populate the databases, generate the necessary blockchain accounts, wallets, UND Tokens, deploy the Smart Contracts, copy demo files, et cetera, et cetera, and so on and so forth... and finally run some unit tests to ensure it's all copied over, and configured correctly.
 
 _**Keep watching the console...!**_ Once you see the following message, you'll be able to interact with the demo:
 
@@ -50,7 +50,7 @@ _**Keep watching the console...!**_ Once you see the following message, you'll b
 ==============================================
 ```
 
-This should appear around the time **block #100** is produced. Waiting isn't particularly exciting, but it's _really_ important to wait for the system to be fully configured - it's not going to work very well, for example, if the Smart Contracts haven't yet been deployed.
+This should appear around the time **block #150** is produced. Waiting isn't particularly exciting, but it's **_really_** important to wait for the system to be fully configured - it's not going to work very well, for example, if the required Smart Contracts haven't yet been deployed.
 
 Hopefully, you should see continuously scrolling messages after the `HAIKU NODE PROTOTYPE INITIALISED AND READY` message. This just means that the `nodeosd` container, which is running the self-contained blockchain, is successfully producing new blocks (every 500ms).
 
@@ -69,5 +69,16 @@ There is a simple `bash` script included with the demo (in the project root) to 
     ./run_docker.sh
 
 **Note:** The blockchain data (Smart Contracts, UND balances etc.) is _not_ persistent between Docker Composition sessions. Each time you run the demo, a new blockchain is "created", and populated based on the demo configuration files.
+
+### Cleaning up Docker Images and Volumes
+
+Multiple runs of the Demo system may result in a build up of cached Docker volumes and images. These can be cleaned up with the following commands:
+
+    docker volume ls -qf dangling=true | xargs -r docker volume rm
+
+and:
+
+    docker image prune
+
 
 **Next: [[Interacting with the demo]]**
