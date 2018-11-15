@@ -108,7 +108,7 @@ There are currently three users in the demo environment, imaginatively called `u
 
     babel permissions [user_account]
 
-Where `[user_account]` is the blockchain account name for the user (for example, `user1`). This will return a list of permissions the user has applied to all apps in the demo environment, for example:
+Where `[user_account]` is the blockchain account name for the user (for example, `user1`). This will return the current state of permissions the user has applied to all apps in the demo environment as recorded on the blockchain. For example:
 
     babel permissions user1
 
