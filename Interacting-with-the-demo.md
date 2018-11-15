@@ -416,16 +416,18 @@ Valid apps according to MOTHER:
 app1
 Contract Hash: d151d05c06cb93f1a56e75c3a177e009f1df8f758c6e28739a95382737ca6bdf
 RPC Server: http://haiku-app1:8050
+MOTHER Signature: SIG_K1_KkbxZpLhZva447QWLLFQ5eA5CiyvXJhu3JDCQsBkvRigxfhEGZFNZK9A2TVRyaA4VKX5uvF3eE3ZyMQStawYUZJUpmmHn2
 is valid: true
 app2
 Contract Hash: d151d05c06cb93f1a56e75c3a177e009f1df8f758c6e28739a95382737ca6bdf
 RPC Server: http://haiku-app2:8050
+MOTHER Signature: SIG_K1_KA72yTcuVrp8qUi1jw2hLsB8WDyuQsCrirrUnJ7MpfN1jzD2wfdCFRjavAoZ27ocF56PxdDvNKkVjcBWBvewoLV2u9TgM9
 is valid: true
 app3
 Contract Hash: d151d05c06cb93f1a56e75c3a177e009f1df8f758c6e28739a95382737ca6bdf
 RPC Server: http://haiku-app3:8050
+MOTHER Signature: SIG_K1_KAH3VNPzp2kSmueyNuAr1Ko4ReKugRr3xPSzcPeaHP8QEppYzf2Uh46NKVpSzNiRfgqw9PU6w9dVhGZLSi1ALxeZjSf7Qp
 is valid: true
-
 ```
 
 ## List Invalid apps according to MOTHER
@@ -437,10 +439,11 @@ Similarly, we can also quickly query the MOTHER Smart Contract to get a list of 
 Sample output:
 
 ```
-Invalid apps according to MOTHER:
+Valid apps according to MOTHER:
 app3
 Contract Hash: d151d05c06cb93f1a56e75c3a177e009f1df8f758c6e28739a95382737ca6bdf
 RPC Server: http://haiku-app3:8050
+MOTHER Signature: SIG_K1_KAH3VNPzp2kSmueyNuAr1Ko4ReKugRr3xPSzcPeaHP8QEppYzf2Uh46NKVpSzNiRfgqw9PU6w9dVhGZLSi1ALxeZjSf7Qp
 is valid: false
 ```
 
