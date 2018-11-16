@@ -54,7 +54,7 @@ running:
     babel balance user2 PW5JRx3hihCz33R9Tm9uTQGPJj7UFA54nUjcgGkq3PYBy5iQXTsCG
     babel balance user3 PW5KfhcoCs5yV7wLTWWh97fZbf9jshHZL7vD9tQARfpCGVnDyA95t
 
-again, should show that they have balances of 6.0000, 4.000 and 0.000 respectively, since `app3` has generously paid `user1` and `user2` 2 UNDs each for their data.
+again, should show that they have balances of 22.3333, 8.9333 and 2.2333 respectively, since `app3` has generously paid `user1` and `user2` 2.2333 UNDs each for their data.
 
 ## 5. Modify some `user` permissions
 
