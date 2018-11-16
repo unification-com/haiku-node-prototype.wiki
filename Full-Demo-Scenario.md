@@ -4,7 +4,7 @@ We are going to demonstrate `app3` requesting and consuming data from `app1`, an
 
 ## 1. Initialise the system
 
-First, open a few terminal windows (or Terminator, with 4 panes). In the **first** terminal, if you haven't already, from the project root, bring up the Docker composition:
+First, open a few terminal windows. In the **first** terminal, if you haven't already, from the project root, bring up the Docker composition:
 
     ./run_docker.sh
 
