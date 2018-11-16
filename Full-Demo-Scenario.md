@@ -22,7 +22,7 @@ Let's check a few balances:
     babel balance user2 PW5JRx3hihCz33R9Tm9uTQGPJj7UFA54nUjcgGkq3PYBy5iQXTsCG
     babel balance user3 PW5KfhcoCs5yV7wLTWWh97fZbf9jshHZL7vD9tQARfpCGVnDyA95t
 
-They should be 4.000, 2.000 and 0.000 respectively (the `systemtest` ran some data request tests during the demo initialisation, so some users already have a UND balance)
+They should be 20.100, 6.700 and 0.000 respectively (the `systemtest` ran some data request tests during the demo initialisation, so some users already have a UND balance)
 
 Let's also see their default permissions (as per the demo config)
 
