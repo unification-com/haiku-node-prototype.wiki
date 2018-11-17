@@ -62,11 +62,15 @@ Let's now simulate `user3` granting access for `app3` to access their data in `a
 
 In the `babel` Docker container, run:
 
-    babel grant app1 app3 user3 PW5KfhcoCs5yV7wLTWWh97fZbf9jshHZL7vD9tQARfpCGVnDyA95t
+    babel modify_permissions user3 PW5KfhcoCs5yV7wLTWWh97fZbf9jshHZL7vD9tQARfpCGVnDyA95t app1 app3
 
-followed by:
+The text interface will let you choose which schema to modify, and which columns to enable or disable. Choose the first schema, and choose the default, where all the columns are enabled.
 
-    babel revoke app1 app3 user1 PW5KZ2g5KuwVw2QhjNGn9aBbiSGsf3uq5HTigWohM6P7H767kw3dx
+Next, disable all the permissions for user1:
+
+    babel modify_permissions user1 PW5KZ2g5KuwVw2QhjNGn9aBbiSGsf3uq5HTigWohM6P7H767kw3dx app1 app3
+
+A similar text interface will appear. Choose the first schema, and disable each of the columns by typing their names.
 
 Run the `babel permissions` command again to see how they have changed.
 
