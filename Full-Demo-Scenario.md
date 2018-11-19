@@ -72,7 +72,11 @@ Next, disable all the permissions for user1:
 
 A similar text interface will appear. Choose the first schema, and disable each of the columns by typing their names.
 
-Run the `babel permissions` command again to see how they have changed.
+These permissions are batched on the app1 Haiku server. To execute the batch,
+
+    docker exec -it haiku-app1 /bin/bash
+
+and run `haiku process_batch`. Finally, on the babel host, run the `babel permissions user1` and `babel permissions user3` to see how they have changed.
 
 ## 6. Make a new Data Request
 
@@ -84,7 +88,7 @@ followed by
 
     haiku view app1 app1-data2.dat
 
-(note we're saving data to `data2` this time)
+(note that we are saving data to `data2` this time)
 
 We can see this time, that data for `user1` is no longer included, but data for `user3` is. Also, `user3` should now have a UND balance of 2.000. Running the `babel balance` commands for each user above, we can see that the balances for `user1`, `user2` and `user3` should now be 6.000, 6.000 and 2.000 respectively.
 
