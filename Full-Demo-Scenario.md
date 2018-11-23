@@ -99,7 +99,7 @@ followed by
 
 (note that we are saving data to `data2` this time)
 
-We can see this time, that data for `user1` is no longer included, but data for `user3` is. Also, `user3` should now have a UND balance of 2.000. Running the `babel balance` commands for each user above, we can see that the balances for `user1`, `user2` and `user3` should now be 6.000, 6.000 and 2.000 respectively.
+We can see this time, that data for `user1` is no longer included, but data for `user3` is. Also, `user3` should now have a UND balance of 3.350. Running the `babel balance` commands for each user above, we can see that the balances for `user1`, `user2` and `user3` should now be 0.0000, 3.3500 and 3.3500 respectively.
 
 ## 7. Invalidate `app3`
 
