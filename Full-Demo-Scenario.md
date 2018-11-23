@@ -8,7 +8,7 @@ First, open a few terminal windows. In the **first** terminal, if you haven't al
 
     ./run_docker.sh
 
-and wait for the "System Ready" message to fly by...
+and wait patiently for the "System Ready" banner message to fly by...
 
 ## 2. Check user UND balances and permissions
 
@@ -29,6 +29,8 @@ Let's also see their default permissions (as per the demo config)
     babel permissions user1
     babel permissions user2
     babel permissions user3
+
+By observing some of the permissions, one can see that user1 has granted all the permission to the conusmers app2 and app3, whereas user3 has only granted some access to the app2 consumer.
 
 ## 3. Make an initial Data Request
 
@@ -54,7 +56,7 @@ running:
     babel balance user2 PW5JRx3hihCz33R9Tm9uTQGPJj7UFA54nUjcgGkq3PYBy5iQXTsCG
     babel balance user3 PW5KfhcoCs5yV7wLTWWh97fZbf9jshHZL7vD9tQARfpCGVnDyA95t
 
-again, should show that they have balances of 22.3333, 8.9333 and 2.2333 respectively, since `app3` has generously paid `user1` and `user2` 2.2333 UNDs each for their data.
+again, should show that they have balances of 23.3333, 8.9333 and 2.2333 respectively, since `app3` has generously paid `user1` and `user2` 2.2333 UNDs each for their data.
 
 ## 5. Modify some `user` permissions
 
@@ -64,7 +66,7 @@ In the `babel` Docker container, run:
 
     babel modify_permissions user3 PW5KfhcoCs5yV7wLTWWh97fZbf9jshHZL7vD9tQARfpCGVnDyA95t app1 app3
 
-The text interface will let you choose which schema to modify, and which columns to enable or disable. Choose the first schema, and choose the default, where all the columns are enabled.
+The text interface will let you choose which schema to modify, and which columns to enable or disable. Choose the first schema, and choose the default settings (where all the columns are enabled). Then press 's' to send.
 
 Next, disable all the permissions for user1:
 
@@ -72,11 +74,18 @@ Next, disable all the permissions for user1:
 
 A similar text interface will appear. Choose the first schema, and disable each of the columns by typing their names.
 
-These permissions are batched on the app1 Haiku server. To execute the batch,
+These permissions are now batched on the app1 Haiku server. To execute the batch,
 
     docker exec -it haiku-app1 /bin/bash
 
-and run `haiku process_batch`. Finally, on the babel host, run the `babel permissions user1` and `babel permissions user3` to see how they have changed.
+and run:
+
+    curl https://haiku-app1:8050/process_permission_batch --insecure
+
+Finally, on the babel host, verify that the permissions have changed:
+
+    babel permissions user1
+    babel permissions user3
 
 ## 6. Make a new Data Request
 
